@@ -1,0 +1,866 @@
+{
+  "revision": "b9453e8f1865df0a0057a1383767caa400acfbcf",
+  "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+  "tasks": {
+    "HumanEval/0": {
+      "original": {
+        "control": {
+          "total": 7,
+          "passed": 7,
+          "failures": []
+        },
+        "alternative": {
+          "total": 7,
+          "passed": 7,
+          "failures": []
+        }
+      },
+      "probes": {
+        "control": {
+          "total": 234,
+          "passed": 234,
+          "failures": []
+        },
+        "alternative": {
+          "total": 234,
+          "passed": 222,
+          "failures": [
+            {
+              "args": [
+                [
+                  0,
+                  1
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  0,
+                  2
+                ],
+                2
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  1,
+                  0
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  2,
+                  0
+                ],
+                2
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  2,
+                  1
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  0,
+                  2,
+                  1
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  1,
+                  0,
+                  2
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  0
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  2,
+                  0,
+                  1
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            },
+            {
+              "args": [
+                [
+                  2,
+                  1,
+                  0
+                ],
+                1
+              ],
+              "expected": false,
+              "actual": true
+            }
+          ]
+        }
+      }
+    },
+    "HumanEval/26": {
+      "original": {
+        "control": {
+          "total": 3,
+          "passed": 3,
+          "failures": []
+        },
+        "alternative": {
+          "total": 3,
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "probes": {
+        "control": {
+          "total": 121,
+          "passed": 121,
+          "failures": []
+        },
+        "alternative": {
+          "total": 121,
+          "passed": 95,
+          "failures": [
+            {
+              "args": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "expected": [
+                1,
+                0
+              ],
+              "actual": [
+                0,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  0
+                ]
+              ],
+              "expected": [
+                2,
+                0
+              ],
+              "actual": [
+                0,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                2,
+                1
+              ],
+              "actual": [
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  0,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                0,
+                2,
+                1
+              ],
+              "actual": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              "expected": [
+                1,
+                0,
+                2
+              ],
+              "actual": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                0
+              ],
+              "actual": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "expected": [
+                2,
+                0,
+                1
+              ],
+              "actual": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "expected": [
+                2,
+                1,
+                0
+              ],
+              "actual": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  0,
+                  0,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                2,
+                1
+              ],
+              "actual": [
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  0,
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "expected": [
+                2,
+                1
+              ],
+              "actual": [
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  0,
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "expected": [
+                2,
+                1
+              ],
+              "actual": [
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  1,
+                  0,
+                  2,
+                  2
+                ]
+              ],
+              "expected": [
+                1,
+                0
+              ],
+              "actual": [
+                0,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  1,
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              "expected": [
+                2,
+                0
+              ],
+              "actual": [
+                0,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "expected": [
+                2,
+                0
+              ],
+              "actual": [
+                0,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  0,
+                  2
+                ]
+              ],
+              "expected": [
+                1,
+                0
+              ],
+              "actual": [
+                0,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "expected": [
+                2,
+                0
+              ],
+              "actual": [
+                0,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  2,
+                  0
+                ]
+              ],
+              "expected": [
+                1,
+                0
+              ],
+              "actual": [
+                0,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "expected": [
+                2,
+                1
+              ],
+              "actual": [
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              "expected": [
+                2,
+                1
+              ],
+              "actual": [
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "expected": [
+                2,
+                0
+              ],
+              "actual": [
+                0,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "expected": [
+                2,
+                1
+              ],
+              "actual": [
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "expected": [
+                2,
+                0
+              ],
+              "actual": [
+                0,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  1,
+                  0,
+                  2
+                ]
+              ],
+              "expected": [
+                1,
+                0
+              ],
+              "actual": [
+                0,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              "expected": [
+                2,
+                0
+              ],
+              "actual": [
+                0,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              "expected": [
+                1,
+                0
+              ],
+              "actual": [
+                0,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "expected": [
+                1,
+                0
+              ],
+              "actual": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "HumanEval/99": {
+      "original": {
+        "control": {
+          "total": 5,
+          "passed": 5,
+          "failures": []
+        },
+        "alternative": {
+          "total": 5,
+          "passed": 5,
+          "failures": []
+        }
+      },
+      "probes": {
+        "control": {
+          "total": 24,
+          "passed": 24,
+          "failures": []
+        },
+        "alternative": {
+          "total": 24,
+          "passed": 16,
+          "failures": [
+            {
+              "args": [
+                "-0.49999999999999999"
+              ],
+              "expected": 0,
+              "actual": -1
+            },
+            {
+              "args": [
+                "-1.49999999999999999"
+              ],
+              "expected": -1,
+              "actual": -2
+            },
+            {
+              "args": [
+                "-2.49999999999999999"
+              ],
+              "expected": -2,
+              "actual": -3
+            },
+            {
+              "args": [
+                "-3.49999999999999999"
+              ],
+              "expected": -3,
+              "actual": -4
+            },
+            {
+              "args": [
+                "0.49999999999999999"
+              ],
+              "expected": 0,
+              "actual": 1
+            },
+            {
+              "args": [
+                "1.49999999999999999"
+              ],
+              "expected": 1,
+              "actual": 2
+            },
+            {
+              "args": [
+                "2.49999999999999999"
+              ],
+              "expected": 2,
+              "actual": 3
+            },
+            {
+              "args": [
+                "3.49999999999999999"
+              ],
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        }
+      }
+    },
+    "HumanEval/20": {
+      "original": {
+        "left": {
+          "total": 5,
+          "passed": 5,
+          "failures": []
+        },
+        "right": {
+          "total": 5,
+          "passed": 5,
+          "failures": []
+        }
+      },
+      "hypothetical_tie_checks": [
+        {
+          "xs": [
+            0,
+            1,
+            2
+          ],
+          "left": [
+            0,
+            1
+          ],
+          "right": [
+            1,
+            2
+          ],
+          "exact_accepts_right": false,
+          "property_accepts_right": true
+        },
+        {
+          "xs": [
+            0,
+            2,
+            4
+          ],
+          "left": [
+            0,
+            2
+          ],
+          "right": [
+            2,
+            4
+          ],
+          "exact_accepts_right": false,
+          "property_accepts_right": true
+        },
+        {
+          "xs": [
+            1,
+            2,
+            3
+          ],
+          "left": [
+            1,
+            2
+          ],
+          "right": [
+            2,
+            3
+          ],
+          "exact_accepts_right": false,
+          "property_accepts_right": true
+        },
+        {
+          "xs": [
+            1,
+            3,
+            5
+          ],
+          "left": [
+            1,
+            3
+          ],
+          "right": [
+            3,
+            5
+          ],
+          "exact_accepts_right": false,
+          "property_accepts_right": true
+        },
+        {
+          "xs": [
+            2,
+            3,
+            4
+          ],
+          "left": [
+            2,
+            3
+          ],
+          "right": [
+            3,
+            4
+          ],
+          "exact_accepts_right": false,
+          "property_accepts_right": true
+        },
+        {
+          "xs": [
+            3,
+            4,
+            5
+          ],
+          "left": [
+            3,
+            4
+          ],
+          "right": [
+            4,
+            5
+          ],
+          "exact_accepts_right": false,
+          "property_accepts_right": true
+        }
+      ]
+    }
+  }
+}

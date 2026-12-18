@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four grading decisions in HumanEval · TraceBench</title>
+<meta name="description" content="Replay four Python grading experiments on thresholds, order, decimal precision and equally valid answers.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<style>
+.intro{padding:4rem 0}.intro h1{max-width:18ch;font-size:clamp(2.6rem,6vw,5.5rem)}
+nav a{white-space:nowrap}.cases{display:flex!important;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.probe{background:#edf1fa;border-left:3px solid var(--blue);padding:1rem;line-height:1.65;overflow-wrap:anywhere}
+.probe code{font: .95rem var(--mono)}.body h3{margin-top:1.4rem}
+.aside small{display:block;margin:1rem 0;font: .92rem var(--mono)}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/mark.svg" width="32" height="32" alt="">TraceBench</a>
+<nav aria-label="Main"><a href="#method">Method</a><a href="evidence/humaneval.json">Data ↗</a></nav></div></header>
+<main class="wrap">
+<div class="intro">
+<p class="topic">RESEARCH / HUMANEVAL / 18 DEC 2026</p>
+<h1>What can a passing score hide?</h1>
+<p class="deck">Two faulty implementations passed every supplied check. A third exposed a precision assumption. In the fourth experiment, adding a stricter test would reject a valid answer.</p>
+<nav class="cases" aria-label="Case studies"><a href="#threshold">01 Threshold</a><a href="#order">02 Order</a><a href="#precision">03 Precision</a><a href="#ties">04 Ties</a></nav>
+</div>
+<section class="spread" id="threshold">
+<div class="aside"><p class="topic">01 / HumanEval 0</p><h2>The missing boundary</h2><small>7/7 original · 222/234 probes</small></div>
+<div class="body">
+<h3>Does exactly one unit count as closer than one?</h3>
+<p>The task asks whether any pair is closer than the threshold. Changing a strict comparison to an inclusive one passed all seven original assertions.</p>
+<div class="probe"><code>[0, 1] · threshold 1</code><br>Strict comparison → false<br>Inclusive comparison → true</div>
+<p>We enumerated all lists of length two through four over {0, 1, 2} at thresholds 1 and 2. The independent check sorted each list and measured the smallest adjacent gap. The strict implementation agreed 234 times. The inclusive version failed 12 times.</p>
+<p><strong>Regression check.</strong> Add the equality case above. Keep a duplicate pair at a positive threshold as a passing control. Integer inputs make equality exact.</p>
+</div></section>
+<section class="spread" id="order">
+<div class="aside"><p class="topic">02 / HumanEval 26</p><h2>Order disappears</h2><small>3/3 original · 95/121 probes</small></div>
+<div class="body">
+<h3>Filtering can be right while the result is wrong.</h3>
+<p>Remove every value that appears more than once and preserve the order of the rest. In the supplied examples the survivors are already sorted. Sorting them again therefore looks harmless.</p>
+<div class="probe"><code>[2, 1, 0, 1]</code><br>Stable filter → [2, 0]<br>Sorted survivors → [0, 2]</div>
+<p>For all lists of length zero through four over {0, 1, 2}, a direct count per element supplied the expected order. A frequency map followed by a pass over the original list matched all 121. Sorting the survivors changed 26 answers.</p>
+<p><strong>Regression check.</strong> Include the example above. It tests both removal and ordering, while [2, 0] isolates the ordering mistake.</p>
+</div></section>
+<section class="spread" id="precision">
+<div class="aside"><p class="topic">03 / HumanEval 99</p><h2>A tie created by conversion</h2><small>5/5 original · 16/24 probes</small></div>
+<div class="body">
+<h3>Which number should the program round?</h3>
+<p>The task accepts a numeric string and rounds halfway cases away from zero. Both implementations applied the same rounding rule. One read the decimal directly. The other converted to a binary float first.</p>
+<div class="probe"><code>"1.49999999999999999"</code><br>Exact decimal → 1<br>Binary float → 1.5 → 2</div>
+<p>We tested both signs around four half-integers from 0.5 through 3.5, exactly at each tie and one unit in the seventeenth decimal place either side. Integer arithmetic supplied the expected results. Direct decimal parsing matched 24/24. Binary conversion moved all eight just-below magnitudes onto a tie.</p>
+<p><strong>Policy decision.</strong> Specify decimal precision or restrict the input domain before adding rejection tests. The eight disagreements assume exact decimal input. They do not establish an error under a binary64 contract.</p>
+</div></section>
+<section class="spread" id="ties">
+<div class="aside"><p class="topic">04 / HumanEval 20</p><h2>Two correct answers</h2><small>5/5 original for both policies</small></div>
+<div class="body">
+<h3>What if two pairs are equally close?</h3>
+<p>The prompt requests a minimum-distance pair in ascending order. It supplies no tie-break between pairs. Choosing the first or last minimum in sorted order satisfied all five original tests.</p>
+<div class="probe"><code>[0, 1, 2]</code><br>Leftmost → (0, 1)<br>Rightmost → (1, 2)<br>Both gaps equal 1.</div>
+<p>Of 20 distinct ascending triples from 0 through 5, six had tied minima. A proposed test that expects only the leftmost answer rejects the rightmost answer in all six. This is a simulated grading mistake. The released tests did not reject either implementation.</p>
+<p><strong>Regression check.</strong> Verify the answer has two ordered elements available in the input with enough copies, and that their gap equals the minimum across all input pairs. Reject (0, 0) when only one zero exists.</p>
+</div></section>
+<section id="method" class="spread"><div class="aside"><h2>Replay the evidence</h2></div>
+<div class="body"><p>We extracted the literal input and expected output from each equality assertion in a <a href="https://github.com/openai/human-eval/tree/b9453e8f1865df0a0057a1383767caa400acfbcf">pinned HumanEval revision</a>. The script checks the archive digest. It runs local comparison functions, without executing downloaded Python or sampling model responses.</p>
+<p>These are selected counterexamples. The counts describe these finite panels only. They cannot estimate failure rates across HumanEval or model accuracy.</p>
+<p>From the repository root with Python 3.10 or newer, run <code>python audit_cases.py</code>. It checks every recorded difference against a fresh replay.</p>
+<p><a href="evidence/humaneval.json">Recorded outputs</a> · <a href="https://github.com/KassaSana/tracebench/blob/main/audit_cases.py">Python source</a> · <a href="music-harmony.html">Terminal-Bench study</a></p></div></section>
+</main></body></html>

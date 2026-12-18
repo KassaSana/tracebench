@@ -1,10 +1,23 @@
 # TraceBench
 
-TraceBench investigates how coding agent benchmarks score incorrect answers. This case study compares a released grader with a proposed check on Terminal-Bench’s music-harmony task.
+TraceBench investigates how coding agent benchmarks score incorrect answers. Five studies cover Terminal-Bench and HumanEval.
+
+## Four HumanEval experiments
+
+| Task | Original assertions passed | Follow-up result |
+| --- | --- | --- |
+| [Threshold equality](https://kassasana.github.io/tracebench/humaneval.html#threshold) | 7/7 | An inclusive comparison failed 12 of 234 probes. |
+| [Preserving order](https://kassasana.github.io/tracebench/humaneval.html#order) | 3/3 | Sorting survivors failed 26 of 121 probes. |
+| [Decimal precision](https://kassasana.github.io/tracebench/humaneval.html#precision) | 5/5 | Float conversion changed 8 of 24 exact-decimal answers. |
+| [Tied closest pairs](https://kassasana.github.io/tracebench/humaneval.html#ties) | 5/5 for both | A hypothetical single-answer check rejects six valid alternatives. |
+
+These experiments use hand-written comparison functions. They measure test coverage and grading policy on selected inputs. They do not measure model performance.
+
+Run `python audit_cases.py` with Python 3.10+ to fetch the pinned archive, verify its SHA-256 digest and compare a fresh replay with the [evidence](docs/evidence/humaneval.json). For offline use, pass `--archive PATH` with the [original compressed file](https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz). The [replay script](audit_cases.py) reads literal assertions without executing upstream code.
+
+## Terminal-Bench · A one-digit change still earned 13/13
 
 [Explore the interactive case study](https://kassasana.github.io/tracebench/music-harmony.html) · [Read the method](AUDIT.md) · [Inspect the data](docs/evidence) · [Download the report](docs/TraceBench-Terminal-Bench-audit.pdf)
-
-## A one-digit change still earned 13/13
 
 Vetto reported that replacing every inversion with 99 still earned full credit on Terminal-Bench’s music-harmony task [in issue #2753](https://github.com/harbor-framework/terminal-bench/issues/2753). We reproduced that case and asked a narrower question. Would the verifier notice one plausible, in-range error?
 
