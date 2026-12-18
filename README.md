@@ -1,8 +1,8 @@
 # TraceBench
 
-**TraceBench is an independent engineering practice specializing in systems engineering audits for coding-agent evaluations.** Bring one disputed score. We check whether the task, reference solution and grader agree, and leave a regression check your team can run again.
+TraceBench investigates how coding agent benchmarks score incorrect answers. This case study compares a released grader with a proposed check on Terminal-Bench’s music-harmony task.
 
-[Practice website](https://kassasana.github.io/tracebench/) · [Case study PDF](docs/TraceBench-Terminal-Bench-audit.pdf) · [Pilot proposal](TraceBench-Pilot.pdf) · [Inspect the data](docs/evidence) · [Contact Kassa](mailto:kassaplayz@gmail.com?subject=TraceBench%20pilot%20inquiry)
+[Explore the interactive case study](https://kassasana.github.io/tracebench/music-harmony.html) · [Read the method](AUDIT.md) · [Inspect the data](docs/evidence) · [Download the report](docs/TraceBench-Terminal-Bench-audit.pdf)
 
 ## A one-digit change still earned 13/13
 
@@ -33,13 +33,9 @@ python -B -m unittest discover -s tests
 
 The checker reads [20 grade summaries](docs/evidence/grades.json), [31 paired probes](docs/evidence/probes.csv) and [five note records plus two format controls](docs/evidence/review.json). It checks pairing and results and recomputes the five inversions from the recorded notes and chord roots. It cannot authenticate the original runs or recreate an entire benchmark environment. See [method, provenance and limits](AUDIT.md) for the experiment.
 
-## One-task pilot · $1,000 fixed
+## Reproduction and feedback
 
-One runnable coding task, one build target, one agreed grading question. Provide the instructions, grader, reference and up to two saved submissions in an authorized runner. We confirm the baseline before paid work starts.
-
-You receive a decision report, replay steps, a control table, a reusable regression check and a 30-minute engineering review. If the evidence supports a change, we compare it with the original using the same controls. The fee covers the investigation even when the original grade holds up.
-
-**[Describe a disputed grade by email](mailto:kassaplayz@gmail.com?subject=TraceBench%20pilot%20inquiry)**. One sentence is enough to start. Keep source code and logs in your environment.
+The commands above check the recorded evidence. A fresh benchmark run requires the environment described in [AUDIT.md](AUDIT.md). If you find a discrepancy, [open an issue](https://github.com/KassaSana/tracebench/issues) with the control name, expected result and observed result. Please use public or synthetic examples only.
 
 ## View the site locally
 
