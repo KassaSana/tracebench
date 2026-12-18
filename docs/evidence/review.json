@@ -1,0 +1,82 @@
+{
+  "mismatches": [
+    {
+      "measure": 1,
+      "beat": 3,
+      "notes_high_to_low": [
+        "B4",
+        "E4",
+        "D#4",
+        "G#3"
+      ],
+      "root": "E",
+      "bass": "G#",
+      "written": 2,
+      "expected": 1
+    },
+    {
+      "measure": 1,
+      "beat": 4,
+      "notes_high_to_low": [
+        "B4",
+        "D#4",
+        "D#4",
+        "F#3"
+      ],
+      "root": "B",
+      "bass": "F#",
+      "written": 1,
+      "expected": 2
+    },
+    {
+      "measure": 2,
+      "beat": 1,
+      "notes_high_to_low": [
+        "A4",
+        "E4",
+        "C#4",
+        "E3"
+      ],
+      "root": "A",
+      "bass": "E",
+      "written": 1,
+      "expected": 2
+    },
+    {
+      "measure": 4,
+      "beat": 1,
+      "notes_high_to_low": [
+        "A4",
+        "E4",
+        "C#4",
+        "A3"
+      ],
+      "root": "A",
+      "bass": "A",
+      "written": 2,
+      "expected": 0
+    },
+    {
+      "measure": 4,
+      "beat": 3,
+      "notes_high_to_low": [
+        "C#5",
+        "E4",
+        "C#4",
+        "A3"
+      ],
+      "root": "A",
+      "bass": "A",
+      "written": 2,
+      "expected": 0
+    }
+  ],
+  "aligned_rewards": [
+    1.0,
+    1.0
+  ],
+  "omitted_rewards": [
+    1.0,
+    1.0
+  ]
+}
