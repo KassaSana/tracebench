@@ -60,8 +60,13 @@ class Links(HTMLParser):
 
 class SiteTests(unittest.TestCase):
     def test_links(self):
+        for path in DOCS.glob("*.html"):
+            with self.subTest(path=path):
+                self.check_page(path)
+
+    def check_page(self, path):
         page = Links()
-        page.feed((DOCS / "index.html").read_text(encoding="utf8"))
+        page.feed(path.read_text(encoding="utf8"))
         self.assertEqual(len(set(page.ids)), len(page.ids))
         for link in page.targets:
             u = urlsplit(link)
@@ -71,7 +76,11 @@ class SiteTests(unittest.TestCase):
                 target = (DOCS / u.path).resolve()
                 self.assertTrue(target.is_relative_to(DOCS) and target.is_file(), link)
             if u.fragment:
-                self.assertIn(u.fragment, page.ids)
+                destination = page
+                if u.path:
+                    destination = Links()
+                    destination.feed(target.read_text(encoding="utf8"))
+                self.assertIn(u.fragment, destination.ids)
 
     def test_markdown_files(self):
         for md in DOCS.parent.glob("*.md"):

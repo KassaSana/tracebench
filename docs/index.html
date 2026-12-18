@@ -3,104 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore the Terminal-Bench music-harmony audit, inspect 20 grade records and verify the five reference mismatches.">
-<title>TraceBench — Coding-agent grader audits</title>
+<meta name="description" content="TraceBench is an independent engineering practice auditing systems programming tasks and the tests used to grade coding agents.">
+<title>TraceBench — Systems engineering audits</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/trace.js"></script>
+<script defer src="assets/schedule.js"></script>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<body class="practice" id="top">
+<a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><img alt="" width="34" height="34" src="assets/mark.svg">TraceBench</a>
-<nav aria-label="Main"><a href="#study">Case study</a><a href="#process">How it works</a><a href="#verify">Verify results</a></nav>
-<a class="contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-</div></header>
-<main id="main">
-<section class="hero wrap">
-<div class="intro">
-<div class="eyebrow"><i></i> Coding-agent audits</div>
-<h1>Can you trust<br>your <em>grader?</em></h1>
-<p>TraceBench tests coding-agent graders with controlled changes. See how a single digit exposed a blind spot in a Terminal-Bench task.</p>
-<div class="actions"><a class="btn" href="#study">Explore the audit <span aria-hidden="true">↗</span></a><a class="more" href="https://github.com/KassaSana/tracebench">GitHub <span aria-hidden="true">↗</span></a></div>
+<a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="32" alt="">TraceBench</a>
+<nav aria-label="Main">
+<a href="#research">Research</a><a href="#method">Method</a><a href="#services">Services</a><a href="#contact">About</a><a href="https://github.com/KassaSana/tracebench">GitHub ↗</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<div class="lead">
+<div>
+<p class="topic">Independent engineering practice</p>
+<h1>Systems engineering audits for coding agents</h1>
+<p class="deck">We check whether a benchmark can tell a correct implementation from one that fails under a different thread schedule, a crash or an edge case.</p>
+<div class="actions"><a href="#services">Scope an audit →</a><a href="#research">Read the research</a></div>
 </div>
-<div class="plot" aria-hidden="true">
-<svg viewBox="0 0 600 480" id="signal" fill="none">
-<defs>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path stroke="#8ebbb2" stroke-opacity=".16" d="M40 0H0V40"/><path stroke="#8ebbb2" stroke-opacity=".25" d="M2 0H0V2"/></pattern>
-<radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-<mask id="edge"><rect width="600" height="480" fill="url(#fade)"/></mask>
-<linearGradient id="wave"><stop stop-color="#53dcb9" stop-opacity="0"/><stop offset=".27" stop-color="#4bcfb0"/><stop offset=".62" stop-color="#afffe5"/><stop offset=".88" stop-color="#4dd1ae"/><stop offset="1" stop-color="#53dcb9" stop-opacity="0"/></linearGradient>
-</defs>
-<rect width="600" height="480" fill="url(#grid)" mask="url(#edge)"/>
-<g stroke="#55746d"><path d="M35 80h10m-5 -5v10M555 80h10m-5 -5v10M35 400h10m-5 -5v10M555 400h10m-5 -5v10"/></g>
-<g id="lines" stroke="url(#wave)"></g>
-<g id="point" stroke="#ff9966"><path d="M0 0V248" stroke-dasharray="3 5"/><circle r="14" opacity=".5"/><circle r="6" fill="#ff9966" stroke="#101a19" stroke-width="2"/><path d="M10 -10l32 -32h15"/><text x="67" y="-38" fill="#ffaf87" stroke="none" font-family="monospace" font-size="12" letter-spacing="1.5">TRACE 01</text></g>
-</svg>
+<figure class="schedule" aria-labelledby="example">
+<figcaption id="example">Two increments, one counter</figcaption>
+<p>Each thread reads the counter, adds one and writes back. Only the order changes.</p>
+<div id="modes" role="group" aria-label="Thread schedule" hidden>
+<button type="button" aria-pressed="false">Sequential</button>
+<button type="button" aria-pressed="true">Interleaved</button>
 </div>
-</section>
-<section id="study" class="paper">
-<div class="wrap">
-<div class="chapter"><span>01 / Case study</span><a href="TraceBench-Terminal-Bench-audit.pdf">Read the PDF <span aria-hidden="true">↗</span></a></div>
-<div class="split">
-<h2>One digit changed.<br>Still <em>13/13.</em></h2>
-<div><p>On Terminal-Bench 4.1.0’s <strong>music-harmony</strong> task, we changed one chord label while keeping every note fixed. The new label contradicted the bass. Both versions got full credit.</p>
-<p>The grader read the field but ignored it when matching chords. Checking it also exposed five mismatches in the reference solution.</p></div>
+<svg viewBox="0 0 430 186" role="img" aria-labelledby="sequence">
+<title id="sequence">A reads 0, B reads 0, A writes 1, B writes 1.</title>
+<path d="M75 25H414m-6-5 6 5-6 5M75 68H414M75 116H414M75 164H414" fill="none" stroke="currentColor" opacity=".55"/>
+<path d="M116 34V166M200 34V166M284 34V166M368 34V166" fill="none" stroke="currentColor" opacity=".45" stroke-dasharray="2 4"/>
+<text x="0" y="30">Time</text><text y="73">Thread A</text><text y="121">Thread B</text><text y="169">Counter</text>
+<g class="events" text-anchor="middle">
+<g transform="translate(116 68)"><rect x="-37" y="-16" width="74" height="32"/><text y="5">read 0</text></g>
+<g transform="translate(200 116)"><rect x="-37" y="-16" width="74" height="32"/><text y="5">read 0</text></g>
+<g transform="translate(284 68)"><rect x="-37" y="-16" width="74" height="32"/><text y="5">write 1</text></g>
+<g transform="translate(368 116)"><rect x="-37" y="-16" width="74" height="32"/><text y="5">write 1</text></g>
+</g>
+<g class="counts" text-anchor="middle">
+<circle cx="116" cy="164" r="15"/><circle cx="200" cy="164" r="15"/><circle cx="284" cy="164" r="15"/><circle cx="368" cy="164" r="15"/>
+<text x="116" y="169">0</text><text x="200" y="169">0</text><text x="284" y="169">1</text><text x="368" y="169">1</text>
+</g></svg>
+<p id="outcome" aria-live="polite">Expected 2, got 1. Both threads read the same value.</p>
+<small>Illustrative schedule · Atomic reads and writes</small>
+</figure>
 </div>
-<div class="results">
-<table><caption>Full grader results · 2 clean runs per version</caption>
-<thead><tr><th scope="col">Submission</th><th scope="col">Released</th><th scope="col">Proposed</th></tr></thead>
-<tbody>
-<tr><th scope="row">Official reference</th><td>13/13</td><td class="fail">12/13</td></tr>
-<tr><th scope="row">Five labels corrected</th><td>13/13</td><td>13/13</td></tr>
-<tr><th scope="row">Different voicing, same solver</th><td>13/13</td><td>13/13</td></tr>
-<tr><th scope="row">One digit changed after correction</th><td>13/13</td><td class="fail">12/13</td></tr>
-<tr><th scope="row">All inversions set to 99</th><td>13/13</td><td class="fail">12/13</td></tr>
-</tbody></table>
-<p class="small">Both runs agreed in every row. Full credit requires all 13 checks. Only chord spelling changed.</p>
-<details><summary>Inspect the five reference mismatches</summary>
-<p>The bass is the lowest note. In an A-major chord, A in the bass means root position (0). The reference instead wrote second inversion (2) twice in measure 4.</p>
-<table class="mini"><thead><tr><th>Measure · beat</th><th>Root</th><th>Bass</th><th>Written → expected</th></tr></thead>
-<tbody>
-<tr><th>1 · 3</th><td>E</td><td>G♯</td><td>2 → 1</td></tr>
-<tr><th>1 · 4</th><td>B</td><td>F♯</td><td>1 → 2</td></tr>
-<tr><th>2 · 1</th><td>A</td><td>E</td><td>1 → 2</td></tr>
-<tr><th>4 · 1</th><td>A</td><td>A</td><td>2 → 0</td></tr>
-<tr><th>4 · 3</th><td>A</td><td>A</td><td>2 → 0</td></tr></tbody></table>
-<p>The solver counted from the start of a pitch list. It needed to count from the root of each chord. We used the grader’s ordering within each measure and checked the five positions independently with music21.</p>
-<a href="evidence/review.json">Inspect the note data ↗</a>
-</details>
-<details><summary>How the rule went from 0/31 to 31/31</summary>
-<p>We changed one parsed inversion at a time on a single corrected score. The released chord rule flagged none. The local rule flagged all 31. This test called one function, so it measures sensitivity to this specific edit. The table above uses the full grader.</p>
-<p>MusicXML makes inversion optional. The task leaves the scoring penalty for a conflicting value unclear. Our local proposal checks the field when supplied. Both graders accepted a file with these fields removed.</p>
-<a href="evidence/probes.csv" download>Download the 31 probes ↓</a>
-</details>
-</div>
-<div class="sources"><p>Vetto reported the original all-99 case in <a href="https://github.com/harbor-framework/terminal-bench/issues/2753">issue #2753</a>. TraceBench independently reproduced it and tested the narrower edit. These local results cover one task. Leaderboard impact is unknown.</p><a href="evidence/grades.json">View 20 grade records ↗</a></div>
+<section class="spread" id="research">
+<div class="aside"><h2>Research</h2><p>Terminal-Bench 4.1.0<br>17 December 2026</p></div>
+<div class="body">
+<h3><a href="music-harmony.html">A mislabeled chord got full credit <span>↗</span></a></h3>
+<p>We changed one digit in a music file. The grader still awarded 13/13. A stricter check caught the change and exposed five conflicting labels in the benchmark’s own reference solution.</p>
+<a href="music-harmony.html">Explore the chord and compare scores →</a>
 </div>
 </section>
-<section class="wrap process" id="process">
-<div class="chapter"><span>02 / How it works</span></div>
-<h2>From a disputed score<br>to a <em>decision.</em></h2>
-<div class="steps">
-<article><b>01</b><h3>Reproduce the grade</h3><p>Start with the published reference and an exact task version. Save the original grade, then replay the same artifact against the proposed rule.</p></article>
-<article><b>02</b><h3>Challenge the test</h3><p>We try a different valid approach and a deliberately broken patch. Two clean runs per control help distinguish a repeatable result from a setup problem.</p></article>
-<article><b>03</b><h3>Decide what to keep</h3><p>Compare the results with the actual task instructions. Separate measurable behavior from decisions that require the task owner’s judgment.</p></article>
-</div>
-</section>
-<section id="verify"><div class="wrap">
-<div class="chapter"><span>03 / Verify the evidence</span><a href="https://github.com/KassaSana/tracebench/blob/main/AUDIT.md">Read the method ↗</a></div>
-<div class="split">
-<div><h2>Check the<br><em>numbers.</em></h2><p>The evidence checker runs locally using Python 3.10 or newer. No accounts, packages or network connection required after download.</p></div>
-<div><h3>What the checker verifies</h3><ul><li>20 grade records paired by submission</li><li>31 individual changes to the chord rule’s inputs</li><li>Five inversions recomputed from the recorded notes</li></ul>
-<p>Download the <a href="https://github.com/KassaSana/tracebench"><u>repository</u></a> and run <code>python -B verify.py</code>. This checks the saved evidence for consistency. It does not rerun the full benchmark.</p></div>
-</div>
+<section id="method" class="spread">
+<div class="aside"><h2>Audit method</h2><p>We start with a single claim the grader is supposed to verify.</p></div>
+<div class="body">
+<h3>Reproduce the grade</h3>
+<p>We pin the task version, build the reference from scratch and replay the disputed submission. We flag any disagreement between runs.</p>
+<h3>Change one behavior</h3>
+<p>We test a valid alternative and a deliberately broken implementation. For a counter like the one above, we can force both reads to happen before either write. A test that only runs the threads in sequence would miss the lost update.</p>
+<h3>Check the proposed fix</h3>
+<p>We rerun the same cases on both graders. If the specification leaves room for interpretation, we document the decision the task owner needs to make.</p>
 </div></section>
-<section class="wrap" id="contact">
-<h2>Questions about the <em>audit?</em></h2>
-<p>Share a question about the method or describe a grading disagreement. Keep source code and logs in your own environment.</p>
-<div class="actions"><a class="btn" href="mailto:kassaplayz@gmail.com?subject=TraceBench%20audit">Email Kassa <span aria-hidden="true">↗</span></a><span>kassaplayz@gmail.com</span></div>
-</section>
+<section id="services" class="spread">
+<div class="aside"><h2>Services</h2><p>For teams building coding benchmarks and training environments.</p></div>
+<div class="body">
+<h3>One-task audit · $1,000 fixed</h3>
+<p>Choose one runnable task, one build target and one disputed behavior. Typical questions include whether concurrent writes can lose data, whether a database survives an interrupted commit and whether a numeric tolerance rejects a valid answer.</p>
+<p>You get a written finding, a table of results, replay instructions, a regression check and a 30-minute engineering review. The fee covers the investigation even if the original grade holds up.</p>
+<a href="https://github.com/KassaSana/tracebench/blob/main/TraceBench-Pilot.pdf">Read the pilot brief ↗</a>
+</div></section>
 </main>
-<footer><div class="wrap bar"><a class="brand" href="#top"><img alt="" width="29" height="29" src="assets/mark.svg">TraceBench</a><a href="#top">Back to top ↑</a></div></footer>
-</body></html>
+<footer id="contact"><div class="wrap spread"><h2>About TraceBench</h2>
+<div class="body"><p>I’m Kassa. I run TraceBench, an independent engineering practice specializing in systems engineering audits for coding-agent evaluations.</p>
+<p>To discuss an audit, email me the behavior you expected and the grade you saw. Keep code and logs in your environment.</p>
+<a href="mailto:kassaplayz@gmail.com?subject=TraceBench%20audit">kassaplayz@gmail.com ↗</a></div></div></footer>
+</body>
+</html>

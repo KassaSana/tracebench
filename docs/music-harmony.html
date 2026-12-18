@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TraceBench tested a Terminal-Bench grader. Changing a chord label earned full credit, and a stricter check caught five mismatches in the reference solution.">
+<title>TraceBench — How a wrong chord label earned full credit</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/chord.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to the audit</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="TraceBench home"><img src="assets/mark.svg" width="32" height="32" alt="">TraceBench</a>
+<nav aria-label="Main">
+<a href="#results">Results</a><a href="#method">Method</a><a href="https://github.com/KassaSana/tracebench">GitHub ↗</a>
+<a href="#contact" class="contact">Contact</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<article>
+<div class="lead">
+<div class="story">
+<p class="topic"><a href="index.html#research">Research</a> <span>/</span> Terminal-Bench 4.1.0 <span>/</span> music-harmony</p>
+<h1>A mislabeled chord got full credit.</h1>
+<p class="deck">We changed one digit in a music file on Terminal-Bench, a benchmark for coding agents. The label contradicted the notes, but the file still scored 13/13. A stricter check caught the error and flagged the official solution too.</p>
+<div class="by"><span>By Kassa</span><span>Dec 17, 2026</span><a href="TraceBench-Terminal-Bench-audit.pdf">Read the PDF ↗</a></div>
+</div>
+<figure aria-labelledby="figtitle">
+<div class="row">
+<figcaption id="figtitle">Opening chord <small>C♯ minor</small></figcaption>
+<button type="button" id="play" hidden><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7Z" fill="currentColor"/></svg><span>Play chord</span></button>
+</div>
+<svg class="keys" viewBox="0 0 448 164" role="img" aria-label="C sharp 3 is the lowest note. Two voices share E4 and the highest plays G sharp 4.">
+<defs>
+<pattern id="octave" width="224" height="114" patternUnits="userSpaceOnUse">
+<rect width="224" height="114" fill="#fffefa"/>
+<path d="M0 0v114M32 0v114M64 0v114M96 0v114M128 0v114M160 0v114M192 0v114" stroke="#272929" stroke-width="1.3"/>
+<path fill="#222326" d="M22 0h20v72H22zM54 0h20v72H54zM118 0h20v72h-20zM150 0h20v72h-20zM182 0h20v72h-20z"/>
+</pattern>
+</defs>
+<rect x=".6" y=".6" width="446.8" height="113" fill="url(#octave)" stroke="#222326" stroke-width="1.2"/>
+<path d="M22 0h20v72H22zM374 0h20v72h-20zM289 72h30v41h-30zM298 0h21v73h-21z" fill="#2850bd"/>
+<g fill="#fff"><circle cx="32" cy="61" r="3"/><circle cx="304" cy="101" r="3"/><circle cx="384" cy="61" r="3"/></g>
+<path d="M32 115v13m272-13v13m80-13v13" stroke="#2850bd" stroke-width="1.4"/>
+<g fill="#183eac" font-size="14" font-family="Arial,sans-serif" font-weight="600" text-anchor="middle">
+<text x="32" y="146">C♯3</text><text x="304" y="146">E4 × 2</text><text x="384" y="146">G♯4</text>
+</g>
+</svg>
+<div class="experiment">
+<div class="row"><span class="label">Inversion label</span>
+<div id="choice" role="group" aria-label="Choose an inversion label" hidden><button aria-pressed="false" data-value="0">0</button><button aria-pressed="true" data-value="1">1</button></div>
+<noscript>1</noscript></div>
+<div aria-live="polite" aria-atomic="true">
+<p id="explain">Label 1 means E is lowest. The bass is actually C♯.</p>
+<div class="row scores"><span>Released <b>13/13</b></span><span>Proposed <b id="result">12/13</b></span></div>
+</div>
+</div>
+<p class="note">Toggle the label to compare recorded scores. The notes stay fixed.</p>
+</figure>
+</div>
+<section id="results" class="spread">
+<div class="aside">
+<h2>What the grader missed</h2>
+<p>The grader checked which pitches were present. It read the inversion label but never checked whether the right note was at the bottom of the chord.</p>
+<p>Our proposed rule checks that label when supplied. It found five mismatches in the reference, all from the same ordering mistake.</p>
+<a href="evidence/grades.json">Inspect the 20 grade records ↗</a>
+</div>
+<div class="results">
+<table><caption>How the two graders scored each file</caption>
+<thead><tr><th scope="col">Submission</th><th scope="col">Released</th><th scope="col">Proposed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Official reference</th><td>13/13</td><td class="fail">12/13</td></tr>
+<tr><th scope="row">Five labels corrected</th><td>13/13</td><td>13/13</td></tr>
+<tr><th scope="row">Different voicing, same solver</th><td>13/13</td><td>13/13</td></tr>
+<tr><th scope="row">One wrong label after correction</th><td>13/13</td><td class="fail">12/13</td></tr>
+<tr><th scope="row">All inversions set to 99</th><td>13/13</td><td class="fail">12/13</td></tr>
+</tbody></table>
+<p class="small">We built each submission twice and ran both graders on each build. Both runs agreed in every row. A single failed check costs the entire reward.</p>
+<details><summary>Inspect the five reference mismatches</summary>
+<p>The bass is the lowest note. In an A-major chord, A in the bass means root position (0). The reference instead wrote second inversion (2) twice in measure 4.</p>
+<table class="mini"><thead><tr><th>Measure · beat</th><th>Root</th><th>Bass</th><th>Written → expected</th></tr></thead>
+<tbody>
+<tr><th>1 · 3</th><td>E</td><td>G♯</td><td>2 → 1</td></tr>
+<tr><th>1 · 4</th><td>B</td><td>F♯</td><td>1 → 2</td></tr>
+<tr><th>2 · 1</th><td>A</td><td>E</td><td>1 → 2</td></tr>
+<tr><th>4 · 1</th><td>A</td><td>A</td><td>2 → 0</td></tr>
+<tr><th>4 · 3</th><td>A</td><td>A</td><td>2 → 0</td></tr></tbody></table>
+<p>The solver counted from the start of a pitch list. It needed to count from the root of each chord. We used the grader’s ordering within each measure and checked the five positions independently with music21.</p>
+<a href="evidence/review.json">Inspect the note data ↗</a>
+</details>
+<details><summary>What happened when we changed each of the 31 labels?</summary>
+<p>We changed one parsed inversion at a time on a single corrected score. The released chord rule flagged none. The local rule flagged all 31. This test called one function, so it measures sensitivity to this specific edit. The table above uses the full grader.</p>
+<p>MusicXML makes inversion optional. The task leaves the scoring penalty for a conflicting value unclear. Our local proposal checks the field when supplied. Both graders accepted a file with these fields removed.</p>
+<a href="evidence/probes.csv" download>Download the 31 probes ↓</a>
+</details>
+</div>
+</section>
+<section id="method" class="spread">
+<div class="aside">
+<h2>How to check our work</h2>
+<p>Task version 2.2.1<br>Two builds per submission<br>Separate offline Linux runs</p>
+<a href="https://github.com/KassaSana/tracebench/blob/main/AUDIT.md">Read the audit notes ↗</a>
+</div>
+<div class="body">
+<h3>Where the test came from</h3>
+<p>Vetto reported in <a href="https://github.com/harbor-framework/terminal-bench/issues/2753">issue #2753</a> that setting all 31 inversion labels to 99 still earned full credit. We reproduced that result, corrected the reference labels and changed just the first one from 0 to 1.</p>
+<h3>What remains a judgment call</h3>
+<p>The <a href="https://github.com/harbor-framework/terminal-bench/blob/v4.1.0/tasks/music-harmony/instruction.md">task</a> asks for Roman numerals. MusicXML makes the <a href="https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/harmony/">inversion field optional</a>. Whether a conflicting value should cost the entire reward is up to the task owner. We tested a local change and haven’t measured leaderboard impact.</p>
+<h3>Run the evidence checker</h3>
+<p>Download the <a href="https://github.com/KassaSana/tracebench">repository</a> and run <code>python -B verify.py</code> with Python 3.10 or newer. It checks the saved grades and recalculates the five inversions from the recorded notes. It doesn’t run the benchmark.</p>
+</div>
+</section>
+</article>
+</main>
+<footer id="contact"><div class="wrap spread"><h2>Contact Kassa</h2>
+<div class="body"><p>I run TraceBench to help teams investigate disputed coding-agent scores. If you have a grade you can’t explain, tell me what you expected and what happened. Keep code and logs in your environment.</p>
+<a href="mailto:kassaplayz@gmail.com?subject=TraceBench%20audit">kassaplayz@gmail.com ↗</a></div></div></footer>
+</body>
+</html>

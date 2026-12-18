@@ -1,8 +1,8 @@
 # TraceBench
 
-**Independent audits for coding-agent graders.** Bring one disputed score. We check whether the task, reference solution and grader agree, and leave a regression check your team can run again.
+**TraceBench is an independent engineering practice specializing in systems engineering audits for coding-agent evaluations.** Bring one disputed score. We check whether the task, reference solution and grader agree, and leave a regression check your team can run again.
 
-[Live audit](https://kassasana.github.io/tracebench/) · [Case study PDF](docs/TraceBench-Terminal-Bench-audit.pdf) · [Pilot proposal](TraceBench-Pilot.pdf) · [Inspect the data](docs/evidence) · [Contact Kassa](mailto:kassaplayz@gmail.com?subject=TraceBench%20pilot%20inquiry)
+[Practice website](https://kassasana.github.io/tracebench/) · [Case study PDF](docs/TraceBench-Terminal-Bench-audit.pdf) · [Pilot proposal](TraceBench-Pilot.pdf) · [Inspect the data](docs/evidence) · [Contact Kassa](mailto:kassaplayz@gmail.com?subject=TraceBench%20pilot%20inquiry)
 
 ## A one-digit change still earned 13/13
 
@@ -43,7 +43,7 @@ You receive a decision report, replay steps, a control table, a reusable regress
 
 ## View the site locally
 
-Open [docs/index.html](docs/index.html) directly in a browser. The static site uses relative links and no external scripts, fonts, analytics or form services. The optional browser smoke test requires Playwright and Chrome and runs with networking disabled.
+Open [docs/index.html](docs/index.html) directly in a browser. The homepage illustrates a lost update. The [research article](docs/music-harmony.html) includes the playable chord and the recorded grade comparison. The static site uses relative links and no external scripts, fonts, analytics or form services. The optional browser smoke test requires Playwright and Chrome and runs with networking disabled.
 
 ```sh
 node tests/browser.cjs
