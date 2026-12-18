@@ -1,6 +1,12 @@
 # TraceBench
 
-TraceBench investigates how coding agent benchmarks score incorrect answers. Five studies cover Terminal-Bench and HumanEval.
+TraceBench independently audits coding-agent graders. We test whether a grader catches broken solutions and accepts valid alternatives. Five studies cover Terminal-Bench and HumanEval.
+
+[One-task audit · $1,000 fixed](TraceBench-Pilot.pdf) · [Discuss a disputed grade](mailto:kassaplayz@gmail.com?subject=TraceBench%20audit)
+
+### Try a sample regression check
+
+Run `python -B docs/order_check.py` offline. This [standalone check](docs/order_check.py) accepts two order-preserving implementations and catches one that sorts its output. The original three HumanEval/26 assertions accepted the sorting mistake.
 
 ## Four HumanEval experiments
 

@@ -1,6 +1,7 @@
 import json
 import unittest
 import audit_cases as ac
+from docs.order_check import check_order
 
 
 class GradingTests(unittest.TestCase):
@@ -23,6 +24,13 @@ class GradingTests(unittest.TestCase):
     def test_order(self):
         self.assertEqual(ac.stable([2, 1, 0, 1]), [2, 0])
         self.assertEqual(ac.sorted_survivors([2, 1, 0, 1]), [0, 2])
+
+    def test_downloadable_check(self):
+        check_order(ac.stable)
+        check_order(lambda xs: [x for x in xs if xs.count(x) == 1])
+        for values in ([2, 0], [2, 1, 0, 1]):
+            with self.subTest(values=values), self.assertRaises(AssertionError):
+                check_order(lambda xs: ac.sorted_survivors(xs) if xs == values else ac.stable(xs))
 
     def test_precision(self):
         self.assertEqual(ac.decimal_round("-1.5"), -2)

@@ -18,7 +18,18 @@ const assert=require('node:assert/strict');
         assert.equal(await page.locator('.counts text').last().textContent(),total);
         assert.match(await page.locator('#outcome').textContent(),new RegExp('got '+total));
       }
-      await page.locator('#research h3 a').click();
+      await page.locator('#research h3 a[href="humaneval.html"]').click();
+      await page.waitForURL('**/humaneval.html');
+      for (const id of ['threshold','order','precision','ties']) {
+        await page.locator('.cases a[href="#'+id+'"]').click();
+        assert.equal(new URL(page.url()).hash,'#'+id);
+      }
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'HumanEval overflow at '+width);
+      assert.equal(await page.locator('#order a[download]').getAttribute('href'),'order_check.py');
+      await page.locator('#order a[href="index.html#services"]').click();
+      await page.waitForURL('**/index.html#services');
+      assert.match(await page.locator('#services a[href^="mailto:"]').getAttribute('href'),/^mailto:kassaplayz@gmail\.com\?/);
+      await page.locator('#research h3 a[href="music-harmony.html"]').click();
       await page.waitForURL('**/music-harmony.html');
       if(width===1280) await page.screenshot({path:path.join(require('node:os').tmpdir(),'tb-article.jpg'),quality:88});
       await page.locator('#play').click();

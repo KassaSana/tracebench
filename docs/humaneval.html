@@ -22,7 +22,7 @@ nav a{white-space:nowrap}nav.cases a, .bar nav a{display:inline} .cases{display:
 <div class="intro">
 <p class="topic">RESEARCH / HUMANEVAL / 18 DEC 2026</p>
 <h1>What can a passing score hide?</h1>
-<p class="deck">Two faulty implementations passed every supplied check. A third exposed a precision assumption. In the fourth experiment, adding a stricter test would reject a valid answer.</p>
+<p class="deck">Two incorrect functions passed every original assertion. We also found a precision choice and a case where a stricter test would reject a valid answer. All four experiments use hand-written functions.</p>
 <nav class="cases" aria-label="Case studies"><a href="#threshold">01 Threshold</a><a href="#order">02 Order</a><a href="#precision">03 Precision</a><a href="#ties">04 Ties</a></nav>
 </div>
 <section class="spread" id="threshold">
@@ -38,10 +38,15 @@ nav a{white-space:nowrap}nav.cases a, .bar nav a{display:inline} .cases{display:
 <div class="aside"><p class="topic">02 / HumanEval 26</p><h2>Order disappears</h2><small>3/3 original · 95/121 probes</small></div>
 <div class="body">
 <h3>Filtering can be right while the result is wrong.</h3>
-<p>Remove every value that appears more than once and preserve the order of the rest. In the supplied examples the survivors are already sorted. Sorting them again therefore looks harmless.</p>
+<p>Remove every value that appears more than once and preserve the order of the rest. In all three original assertions the survivors are already sorted. Sorting them again therefore looks harmless.</p>
 <div class="probe"><code>[2, 1, 0, 1]</code><br>Stable filter → [2, 0]<br>Sorted survivors → [0, 2]</div>
 <p>For all lists of length zero through four over {0, 1, 2}, a direct count per element supplied the expected order. A frequency map followed by a pass over the original list matched all 121. Sorting the survivors changed 26 answers.</p>
-<p><strong>Regression check.</strong> Include the example above. It tests both removal and ordering, while [2, 0] isolates the ordering mistake.</p>
+<h3>What we’d hand the task owner</h3>
+<p><strong>Keep the prompt. Extend the tests.</strong> The prompt already requires the original order. Add these two cases alongside the existing three. The first isolates sorting. The second checks order after duplicates disappear.</p>
+<div class="probe"><code>assert candidate([2, 0]) == [2, 0]<br>assert candidate([2, 1, 0, 1]) == [2, 0]</code></div>
+<p>Both the counting and frequency-map implementations pass both new checks. Sorting the survivors fails both. These cases cover this specific mistake. Other bugs can still pass.</p>
+<p><a href="order_check.py" download>Download the regression check ↓</a> and run <code>python order_check.py</code> with Python 3.10+. The file includes all three controls and needs no network access.</p>
+<a href="index.html#services">See the one-task audit scope →</a>
 </div></section>
 <section class="spread" id="precision">
 <div class="aside"><p class="topic">03 / HumanEval 99</p><h2>A tie created by conversion</h2><small>5/5 original · 16/24 probes</small></div>
@@ -66,4 +71,7 @@ nav a{white-space:nowrap}nav.cases a, .bar nav a{display:inline} .cases{display:
 <p>These are selected counterexamples. The counts describe these finite panels only. They cannot estimate failure rates across HumanEval or model accuracy.</p>
 <p>From the repository root with Python 3.10 or newer, run <code>python audit_cases.py</code>. It checks every recorded difference against a fresh replay.</p>
 <p><a href="evidence/humaneval.json">Recorded outputs</a> · <a href="https://github.com/KassaSana/tracebench/blob/main/audit_cases.py">Python source</a> · <a href="music-harmony.html">Terminal-Bench study</a></p></div></section>
-</main></body></html>
+</main>
+<footer id="contact"><div class="wrap spread"><h2>Have a disputed grade?</h2>
+<div class="body"><p>Describe what the task requires and what passed or failed. Keep code and logs in your environment. I’ll tell you whether it fits the <a href="index.html#services">$1,000 one-task audit</a>.</p>
+<a href="mailto:kassaplayz@gmail.com?subject=TraceBench%20grading%20question">Email Kassa →</a></div></div></footer></body></html>
