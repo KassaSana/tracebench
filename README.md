@@ -2,7 +2,7 @@
 
 TraceBench independently audits coding-agent graders. We test whether a grader catches broken solutions and accepts valid alternatives. Five studies cover Terminal-Bench and HumanEval.
 
-[One-task audit · $1,000 fixed](TraceBench-Pilot.pdf) · [Discuss a disputed grade](mailto:kassaplayz@gmail.com?subject=TraceBench%20audit)
+[![ci](https://github.com/KassaSana/tracebench/actions/workflows/ci.yml/badge.svg)](https://github.com/KassaSana/tracebench/actions/workflows/ci.yml)
 
 ### Try a sample regression check
 
@@ -63,5 +63,13 @@ Open [docs/index.html](docs/index.html) directly in a browser. The homepage illu
 ```sh
 node tests/browser.cjs
 ```
+
+## Work with me
+
+I take on [one-task audits](TraceBench-Pilot.pdf). To discuss a disputed grade, [email me](mailto:kassaplayz@gmail.com?subject=TraceBench%20audit).
+
+## License
+
+Original code and text in this repository are under the [MIT License](LICENSE). Material quoted from upstream benchmarks keeps its own license.
 
 TraceBench is an independent project. No affiliation with or endorsement by the upstream benchmark or its contributors is implied.
