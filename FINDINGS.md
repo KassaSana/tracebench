@@ -1,6 +1,6 @@
 # Grader audit: sample report
 
-**Nine public coding-agent tasks from three benchmarks, and every grader has a bug.** Correct solutions failed in six tasks. Wrong solutions got full credit in six. In five tasks the benchmark's own reference solution breaks the task's instruction.
+**Nine public coding-agent tasks from three benchmarks, each with a reproduced grader bug.** Correct solutions failed in six tasks. Wrong solutions got full credit in six. In five tasks the benchmark's own reference solution breaks the task's instruction. The tasks were picked because a first read suggested a problem, so this is not a bug rate for any benchmark. How they were chosen is described below.
 
 Every result below was reproduced in fresh containers, three repeats each, by the task's own unmodified grader. Each folder in [audits](audits) holds the submissions, an independent check of each label and the saved `result.json`.
 
@@ -32,6 +32,15 @@ Each repair is a patch to the task, checked with the same submissions.
 
 - [regex-log](audits/regex-log/repair/task.patch): two test lines and the reference regex. All 12 cases agree afterwards.
 - [solve-chemical-equilibrium-system](audits/solve-chemical-equilibrium-system/repair/task.patch): the correct conservation laws. The true equilibrium passes and the wrong balance fails. The reference solution needs the same fix.
+
+## How the tasks were chosen
+
+1. **Screening.** For all 200 Terminal-Bench Pro tasks and all 100 OpenThoughts-TBLite tasks, each instruction was read side by side with its test code, looking for rules the tests never check and checks the instruction never states. This first pass was AI-assisted, and every candidate it raised was then read by hand. The two Terminal-Bench 2 tasks come from an earlier round.
+2. **Shortlist.** About 40 candidates came out of screening. Tasks that need a GPU, a large model download or a long build were set aside, and so were candidates that depend on a judgment call.
+3. **Reproduction.** For each shortlisted task, the audit folder holds at least one submission per suspected bug, labeled accept or reject with the instruction line that decides it, and a witness script that checks the same rule without the grader. A finding counts only when the grader disagrees with the label in all three repeats and the witness agrees with the label.
+4. **Second run.** All nine audits were rerun from scratch, with fresh images and fresh output folders, and gave the same verdicts.
+
+Candidates still open: a 24-bit cipher task whose tests reject a valid key, a gate-circuit task with an unstated minimum size, a Coq proof task whose banned-tactic check skips commented lines, and a minesweeper task with contradictory test boards. Several other candidates were checked and found sound.
 
 ## Method and limits
 

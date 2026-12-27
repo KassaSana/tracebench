@@ -80,7 +80,7 @@ node tests/browser.cjs
 
 ## Work with me
 
-I take on [one-task audits](TraceBench-Pilot.pdf). To discuss a disputed grade, [email me](mailto:kassaplayz@gmail.com?subject=TraceBench%20audit).
+I audit graders for teams that build coding tasks: one free sample task, a 10-task pilot for $500 or a 20-task audit for $1,000. See the [one-page brief](TraceBench-Pilot.pdf) and the [sample report](FINDINGS.md), or [email me](mailto:kassaplayz@gmail.com?subject=TraceBench%20audit) about a task you'd like checked.
 
 ## License
 
