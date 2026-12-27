@@ -8,6 +8,20 @@ TraceBench independently audits coding-agent graders. We test whether a grader c
 
 Run `python -B docs/order_check.py` offline. This [standalone check](docs/order_check.py) accepts two order-preserving implementations and catches one that sorts its output. The original three HumanEval/26 assertions accepted the sorting mistake.
 
+## Audit a new task
+
+```sh
+docker build -t tracebench-toolbox audits/toolbox
+python tracebench.py run path/to/terminal-bench-2/regex-log \
+  --audit audits/regex-log --toolbox tracebench-toolbox --network none
+```
+
+Needs Docker and Python 3.11+. The [runner](tracebench.py) puts the reference, an empty submission and your own variants through the task's unmodified grader, each in a fresh container. An audit folder holds `accept-*.sh` and `reject-*.sh` solutions. Each must quote the instruction line that decides it. An optional `witness.sh` checks the same rule without using the grader, so a wrong label shows up as disputed.
+
+[Nine audited tasks](FINDINGS.md) across Terminal-Bench 2, Terminal-Bench Pro and OpenThoughts-TBLite each have a grader bug: correct solutions fail in six, wrong solutions get full credit in six, and five references break their own instruction. Two come with repairs that make every case agree.
+
+The runner grades one container per task. It refuses multi-step tasks, separate verifier containers, Compose files and custom environment variables rather than guessing.
+
 ## Four HumanEval experiments
 
 | Task | Original assertions passed | Follow-up result |
@@ -66,7 +80,7 @@ node tests/browser.cjs
 
 ## Work with me
 
-I take on [one-task audits](TraceBench-Pilot.pdf). To discuss a disputed grade, [email me](mailto:kassaplayz@gmail.com?subject=TraceBench%20audit).
+I audit graders for teams that build coding tasks: one free sample task, a 10-task pilot for $500 or a 20-task audit for $1,000. See the [one-page brief](TraceBench-Pilot.pdf) and the [sample report](FINDINGS.md), or [email me](mailto:kassaplayz@gmail.com?subject=TraceBench%20audit) about a task you'd like checked.
 
 ## License
 

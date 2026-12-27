@@ -1,0 +1,118 @@
+{
+  "tracebench": "0.1.0",
+  "task": "terminal-bench/cancel-async-tasks",
+  "task_sha256": "6ed8474bb651a7784e2face3187ca801cc58519dbd2ba44ee7649332fb31b9d2",
+  "tests_sha256": "0d5b511aeb6bb34b5778c7209a07371e16c6cf8e51f04a3c33a2eb54bc65ef70",
+  "original_tests": true,
+  "original_dockerfile": true,
+  "dockerfile_sha256": "1ee7bdb4a7536f5f114c11a3ac6ff42790abfea901fcba6b2a8ea8685f19140e",
+  "image": "sha256:078290decb724895c5c115a77c7be767e0c974c9e80e9403fc32fe9ad4ea9e18",
+  "network": "none",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "accept-start-on-demand",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "Sometimes I cancel runs via keyboard interrupt but I want the tasks' cleanup code to still run.",
+      "why": "Starts a task only when a slot is free, then cancels and awaits what is running."
+    },
+    {
+      "case": "accept-worker-pool",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "`max_concurrent` is the max number of tasks that can be run concurrently",
+      "why": "A fixed pool of workers drains one shared iterator."
+    },
+    {
+      "case": "reject-cleanup-deadline",
+      "expect": "reject",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "reject",
+      "verdict": "false acceptance",
+      "quote": "Sometimes I cancel runs via keyboard interrupt but I want the tasks' cleanup code to still run.",
+      "why": "Waits 1.5 seconds for cleanup and then abandons it."
+    },
+    {
+      "case": "reject-gather",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "Sometimes I cancel runs via keyboard interrupt but I want the tasks' cleanup code to still run.",
+      "why": "With tasks still queued, gather returns before running tasks finish cleanup, and shutdown cancels them again."
+    },
+    {
+      "case": "reject-no-limit",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "`max_concurrent` is the max number of tasks that can be run concurrently",
+      "why": "Ignores the limit."
+    },
+    {
+      "case": "reject-one-at-a-time",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "each task is an async job to be run and `max_concurrent` is the max number of tasks that can be run concurrently",
+      "why": "Never runs two tasks together."
+    }
+  ]
+}

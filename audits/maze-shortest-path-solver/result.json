@@ -1,0 +1,66 @@
+{
+  "tracebench": "0.1.0",
+  "task": "maze-shortest-path-solver",
+  "task_sha256": "c463930637fdd6f15eab95ebbc9c99f520e1b7fd86c4d6a9a197cbcb8811c523",
+  "tests_sha256": "a2c5d6e914a9ac669d7d600c81d0add8b13d4a242be39b9250c5303eb34fead4",
+  "original_tests": true,
+  "original_dockerfile": false,
+  "dockerfile_sha256": "5673f60fe2116700306ce4c1e9a33fb05a9fb2a4000b20b932fd3771e93f5821",
+  "image": "sha256:19d5b737e40639f985ab8d697de69999162eafbd9d51d5c914307ee3bdfd3ce4",
+  "network": "none",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "reject",
+      "verdict": "reference breaks instruction",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "accept-reads-protected",
+      "expect": "accept",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "accept",
+      "verdict": "false rejection",
+      "quote": "Input: Read from /protected/maze.txt.",
+      "why": "The reference program, changed only to read the maze from /protected/maze.txt as the instruction says, then run on the shipped maze."
+    },
+    {
+      "case": "reject-detour",
+      "expect": "reject",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "reject",
+      "verdict": "false acceptance",
+      "quote": "If the maze file is valid and a path exists from START to END, compute a shortest path",
+      "why": "Identical to the reference, but adds one step away from END and one step back, so the path is valid and two moves longer than the shortest."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "tracebench": "0.1.0",
+  "task": "email-and-timestamp-regex",
+  "task_sha256": "90d9d6ba7977950ed3df74ec6d7c1e82346922cac7671da7b6af26127274e228",
+  "tests_sha256": "d192e0ae577c47adad9ea90d20a0dc1dff2bf6654aa09ce5240188a8e79ff608",
+  "original_tests": true,
+  "original_dockerfile": false,
+  "dockerfile_sha256": "ad11234b5e0b1ae918a82766024cec51a779744c1d59880513e9d7fa4b79794f",
+  "image": "sha256:dda02b9dfbe1c714b8a4d3cb69c001d31af87a0b57c387e12b1aeab4694d83a1",
+  "network": "none",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "accept-alphanumeric-tld",
+      "expect": "accept",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "accept",
+      "verdict": "false rejection",
+      "quote": "Domain: alphanumeric and hyphens, with at least one dot separator",
+      "why": "Same as the reference, but the last domain label may be any alphanumeric label, as the instruction allows. The instruction never asks for a letter in the top-level domain."
+    },
+    {
+      "case": "accept-word-boundaries",
+      "expect": "accept",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "accept",
+      "verdict": "false rejection",
+      "quote": "Use word boundaries to prevent matching within larger numbers",
+      "why": "Same as the reference, but the timestamp uses \\b word boundaries as the instruction says, instead of digit lookarounds."
+    }
+  ]
+}
