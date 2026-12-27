@@ -1,0 +1,53 @@
+{
+  "tracebench": "0.1.0",
+  "task": "symlink-chain-traversal",
+  "task_sha256": "72d3a7df0c1fab6ebf6627a7faa2a652d6d341b7988d4fc6e1a77eca6613b93a",
+  "tests_sha256": "b4e534c74030214e828c2a1bc0b5e6fa3f540dec0e4dad3273129cde1950b793",
+  "original_tests": true,
+  "original_dockerfile": false,
+  "dockerfile_sha256": "9d12b468b19c7153a27d2180ba4d5f87b65a1ed6ae32cccb68d983cfc59761b1",
+  "image": "sha256:16a9bf80d13eb738add0b2d168b1890165b58560a9d353f832e6a2886d3e2b09",
+  "network": "none",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "reference breaks instruction",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "reject-wrong-directory",
+      "expect": "reject",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "reject",
+      "verdict": "false acceptance",
+      "quote": "Follow the chain, which may include relative/absolute symlinks",
+      "why": "Resolves the relative link dir1/next against /workdir/symlinks instead of dir1, so it reaches file1, which the real chain never touches."
+    }
+  ]
+}

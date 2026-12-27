@@ -1,0 +1,9 @@
+# Stand-in for the task's Dockerfile. The original installs Python 3.11 from
+# the deadsnakes PPA on ubuntu:22.04, which this audit machine could not reach.
+# The grader only needs Python 3.11 and pytest 8.4.1, and the task files are
+# copied exactly as the original does.
+FROM python:3.11-slim-bookworm
+RUN pip install --no-cache-dir pytest==8.4.1
+RUN mkdir -p /log
+WORKDIR /workdir
+COPY . /workdir

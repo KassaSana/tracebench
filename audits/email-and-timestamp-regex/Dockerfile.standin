@@ -1,0 +1,9 @@
+# Stand-in for the task's Dockerfile. The original starts from a Python 3.13
+# image on a registry this audit machine could not reach. Everything after
+# the FROM line is copied exactly.
+FROM python:3.13-slim-bookworm
+WORKDIR /app
+RUN mkdir -p /protected/test_data
+COPY test_log.txt /app/test_log.txt
+COPY test_data /protected/test_data
+CMD ["/bin/bash"]

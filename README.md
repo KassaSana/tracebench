@@ -8,6 +8,20 @@ TraceBench independently audits coding-agent graders. We test whether a grader c
 
 Run `python -B docs/order_check.py` offline. This [standalone check](docs/order_check.py) accepts two order-preserving implementations and catches one that sorts its output. The original three HumanEval/26 assertions accepted the sorting mistake.
 
+## Audit a new task
+
+```sh
+docker build -t tracebench-toolbox audits/toolbox
+python tracebench.py run path/to/terminal-bench-2/regex-log \
+  --audit audits/regex-log --toolbox tracebench-toolbox --network none
+```
+
+Needs Docker and Python 3.11+. The [runner](tracebench.py) puts the reference, an empty submission and your own variants through the task's unmodified grader, each in a fresh container. An audit folder holds `accept-*.sh` and `reject-*.sh` solutions. Each must quote the instruction line that decides it. An optional `witness.sh` checks the same rule without using the grader, so a wrong label shows up as disputed.
+
+[Six audited tasks](FINDINGS.md) across Terminal-Bench 2, Terminal-Bench Pro and OpenThoughts-TBLite show 4 false rejections, 6 false acceptances and 4 references that break their own instruction. Two come with repairs that make every case agree.
+
+The runner grades one container per task. It refuses multi-step tasks, separate verifier containers, Compose files and custom environment variables rather than guessing.
+
 ## Four HumanEval experiments
 
 | Task | Original assertions passed | Follow-up result |

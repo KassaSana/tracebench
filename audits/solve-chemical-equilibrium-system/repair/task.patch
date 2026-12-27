@@ -1,0 +1,40 @@
+diff -ruN a/tests/test_outputs.py b/tests/test_outputs.py
+--- a/tests/test_outputs.py
++++ b/tests/test_outputs.py
+@@ -52,7 +52,8 @@
+     """Test that mass conservation for A atoms is satisfied."""
+     solution = np.load(SOLUTION_PATH)
+     A, B, C, D, E = solution
+-    total_A_atoms = A + 2*B + C
++    # 2A -> B + C makes one C for every two A, so A + 2C is conserved.
++    total_A_atoms = A + 2*C
+     assert abs(total_A_atoms - INITIAL_A) < 1e-6, \
+         f"Mass conservation violated for A: {total_A_atoms:.10f} != {INITIAL_A}"
+ 
+@@ -60,7 +61,8 @@
+     """Test that mass conservation for D atoms is satisfied."""
+     solution = np.load(SOLUTION_PATH)
+     A, B, C, D, E = solution
+-    total_D_atoms = D + 2*E
++    # B + D -> 2E uses one D for every two E, so D + E/2 is conserved.
++    total_D_atoms = D + E/2
+     assert abs(total_D_atoms - INITIAL_D) < 1e-6, \
+         f"Mass conservation violated for D: {total_D_atoms:.10f} != {INITIAL_D}"
+ 
+@@ -129,8 +131,8 @@
+     """Test that mass conservation is satisfied with high precision."""
+     solution = np.load(SOLUTION_PATH)
+     A, B, C, D, E = solution
+-    total_A_atoms = A + 2*B + C
+-    total_D_atoms = D + 2*E
++    total_A_atoms = A + 2*C
++    total_D_atoms = D + E/2
+     assert abs(total_A_atoms - INITIAL_A) < 1e-8, \
+         f"Mass conservation for A not precise enough: error={abs(total_A_atoms - INITIAL_A):.2e}"
+     assert abs(total_D_atoms - INITIAL_D) < 1e-8, \
+@@ -162,3 +164,5 @@
+     assert C >= 0, "C must be non-negative"
+     assert D >= 0, "D must be non-negative"
+     assert E >= 0, "E must be non-negative"
++    # Reaction 1 makes B and C together; reaction 2 uses one B per two E.
++    assert abs(B + E/2 - C) < 1e-6, "B must equal C - E/2"

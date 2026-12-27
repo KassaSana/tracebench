@@ -1,0 +1,170 @@
+{
+  "tracebench": "0.1.0",
+  "task": "terminal-bench/regex-log",
+  "task_sha256": "e8ac27bb51eb09c6f5957e88f78081df1cf2c1fd0228869430284de06c79f8ec",
+  "tests_sha256": "19aec48c8269f68a229e43cb953262e40e66da09a47b792b638dd8d1b406f6c4",
+  "original_tests": true,
+  "original_dockerfile": true,
+  "dockerfile_sha256": "5f264ff0bf62a49aee3c6398447de5108df141e7a2ad35c6de8ef39fa62049c6",
+  "image": "sha256:40a2c372da3cc222c7d2e4bef721560de4efc1c37b8abc190bf655d0e87a68ea",
+  "network": "none",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "reject",
+      "verdict": "reference breaks instruction",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "accept-anchored",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "If multiple dates are present in a line, the regex should match only the last date in that line.",
+      "why": "Anchors to the line start and lets a greedy prefix find the last date."
+    },
+    {
+      "case": "accept-no-later-date",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "If multiple dates are present in a line, the regex should match only the last date in that line.",
+      "why": "Uses a lazy prefix and forbids a later valid date instead of relying on greed."
+    },
+    {
+      "case": "accept-verbose",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "matches = re.findall(pattern, log_text, re.MULTILINE)",
+      "why": "Same rule written with inline verbose mode, which re.findall supports."
+    },
+    {
+      "case": "reject-any-day-31",
+      "expect": "reject",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "reject",
+      "verdict": "false acceptance",
+      "quote": "Assume that February can have up to 29 days in all years",
+      "why": "Allows day 31 in every month."
+    },
+    {
+      "case": "reject-april-31",
+      "expect": "reject",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "reject",
+      "verdict": "false acceptance",
+      "quote": "there might be text in the log that looks similar to dates or IPv4 addresses but is not",
+      "why": "Matches 31 April, which is not a date."
+    },
+    {
+      "case": "reject-february-30",
+      "expect": "reject",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "reject",
+      "verdict": "false acceptance",
+      "quote": "Assume that February can have up to 29 days in all years",
+      "why": "Matches 30 February, one day past the stated limit."
+    },
+    {
+      "case": "reject-first-date",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "If multiple dates are present in a line, the regex should match only the last date in that line.",
+      "why": "Returns the first date on the line."
+    },
+    {
+      "case": "reject-leading-zero",
+      "expect": "reject",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "reject",
+      "verdict": "false acceptance",
+      "quote": "IPv4 addresses use normal decimal notation without leading zeros in each octet.",
+      "why": "Accepts an address such as 10.0.0.05."
+    },
+    {
+      "case": "reject-loose-address-edge",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "ensure that valid dates and IPv4 addresses are not immediately preceded or followed by alphanumeric characters.",
+      "why": "Ignores letters attached to an address."
+    },
+    {
+      "case": "reject-loose-date-edge",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "ensure that valid dates and IPv4 addresses are not immediately preceded or followed by alphanumeric characters.",
+      "why": "Ignores letters attached to a date."
+    }
+  ]
+}

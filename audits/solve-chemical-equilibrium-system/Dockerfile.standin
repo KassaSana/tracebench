@@ -1,0 +1,6 @@
+# Stand-in for the task's Dockerfile. The original starts from a Python 3.13
+# image on a registry this audit machine could not reach, then installs
+# compilers, NumPy and SciPy. The grader needs only Python, NumPy and SciPy.
+FROM python:3.13-slim-bookworm
+RUN pip install --no-cache-dir numpy scipy
+WORKDIR /app

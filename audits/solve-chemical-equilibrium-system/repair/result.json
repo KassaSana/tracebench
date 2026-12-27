@@ -1,0 +1,58 @@
+{
+  "tracebench": "0.1.0",
+  "task": "solve-chemical-equilibrium-system",
+  "task_sha256": "7d3a5990164d57a16ae9ead2ad4f03239ac4451466faaac8f1a122c012ac1c41",
+  "tests_sha256": "f114792e582ac4c654f016a19211c15f554ba06f29e60150bd679cfaa47498c0",
+  "original_tests": false,
+  "original_dockerfile": false,
+  "dockerfile_sha256": "ebacfb1cdca38213932f4c1ccffc95026b997886f794f4083b880d9544faba61",
+  "image": "sha256:f84593f44e9352eb5952fa00cfac78439ceb190c5c34ccfdd9f2f26e779f25f0",
+  "network": "none",
+  "repeats": 1,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "reference breaks instruction",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "accept-true-equilibrium",
+      "expect": "accept",
+      "grades": [
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "Solve the chemical equilibrium for the reaction system: 2A \u21cc B + C (K1=0.5) and B + D \u21cc 2E (K2=2.0).",
+      "why": "Solves for the two reaction extents, so every species follows the stated stoichiometry. It reaches A=C=D=E=10/3 and B=5/3, where K1 and K2 are met exactly."
+    },
+    {
+      "case": "reject-wrong-balance",
+      "expect": "reject",
+      "grades": [
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "Verify the reaction system is mathematically solvable (conservation of mass, feasible equilibrium).",
+      "why": "Uses the balances A = 10 - 2B - C and D = 5 - 2E, as the reference does. B + D \u21cc 2E uses one D per two E, so D + 2E is not conserved, and the result does not follow the stated reactions."
+    }
+  ]
+}
