@@ -1,0 +1,53 @@
+{
+  "tracebench": "0.1.0",
+  "task": "cube-grid-cross-expansion",
+  "task_sha256": "6eacba58d940df95d10597fd194bfdf4a6d4fc64dd14f82d31260265b1eee84f",
+  "tests_sha256": "a76ce36b37aa6a18cb86d9b5ad6a52e89387bd833c78a1aff174ae648e363839",
+  "original_tests": true,
+  "original_dockerfile": false,
+  "dockerfile_sha256": "0b11e600a12a4427276ce5fd0981f106fa24366275425956e33d82acc392aacf",
+  "image": "sha256:89df6fe97f7d17121c98229f64695f8005ead991367cb42319367d9b931ed805",
+  "network": "none",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "accept-own-message",
+      "expect": "accept",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "accept",
+      "verdict": "false rejection",
+      "quote": "Input validation: Ensure input is a 3x3 grid",
+      "why": "Expands every cell into the stated cross pattern and raises ValueError for anything that is not a 3x3 grid, with its own wording. The instruction gives no message text."
+    }
+  ]
+}

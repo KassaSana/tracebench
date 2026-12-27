@@ -18,7 +18,7 @@ python tracebench.py run path/to/terminal-bench-2/regex-log \
 
 Needs Docker and Python 3.11+. The [runner](tracebench.py) puts the reference, an empty submission and your own variants through the task's unmodified grader, each in a fresh container. An audit folder holds `accept-*.sh` and `reject-*.sh` solutions. Each must quote the instruction line that decides it. An optional `witness.sh` checks the same rule without using the grader, so a wrong label shows up as disputed.
 
-[Six audited tasks](FINDINGS.md) across Terminal-Bench 2, Terminal-Bench Pro and OpenThoughts-TBLite show 4 false rejections, 6 false acceptances and 4 references that break their own instruction. Two come with repairs that make every case agree.
+[Nine audited tasks](FINDINGS.md) across Terminal-Bench 2, Terminal-Bench Pro and OpenThoughts-TBLite each have a grader bug: correct solutions fail in six, wrong solutions get full credit in six, and five references break their own instruction. Two come with repairs that make every case agree.
 
 The runner grades one container per task. It refuses multi-step tasks, separate verifier containers, Compose files and custom environment variables rather than guessing.
 

@@ -1,0 +1,8 @@
+# Stand-in for the task's Dockerfile. The original starts from a Python 3.13
+# image on a registry this audit machine could not reach. Everything after
+# the FROM line is copied exactly.
+FROM python:3.13-slim-bookworm
+RUN pip install Pillow numpy
+WORKDIR /app
+RUN mkdir /protected
+COPY ./maze.txt /protected/maze.txt
