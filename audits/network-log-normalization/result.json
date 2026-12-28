@@ -1,12 +1,12 @@
 {
   "tracebench": "0.1.0",
   "task": "network-log-normalization",
-  "task_sha256": "69d63d5ae7146186cb07c08278019a5a374b693149dbe5649149c28d1606bd7a",
-  "tests_sha256": "e11a5c69f5242d7616d73d19e7b02e2a3498d5af65af14525efa1ac4b034d32a",
+  "task_sha256": "366f93aa8a544fa5e97dae0ba348242e453204e20c0713cd19586df49633166e",
+  "tests_sha256": "6c2d64203861af262f14e75b9321b01192edd99d1e8ffaa242287792b8910bc4",
   "original_tests": true,
   "original_dockerfile": false,
   "dockerfile_sha256": "a0f0431a73f91dd0583856619cbf15816dd0edd3bddaeaefe1353dd337e8dd76",
-  "image": "sha256:ed75974332c0b8579ad88749080b6a68b168948aea2c584968e0757c88d35e4b",
+  "image": "sha256:3e3be4c355e114868f0b8aa598472e4d5f7ffa3a7ffa428fa6f4a2be76100ba5",
   "network": "none",
   "repeats": 3,
   "cases": [

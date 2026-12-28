@@ -1,6 +1,6 @@
 # TraceBench
 
-TraceBench independently audits coding-agent graders. We test whether a grader catches broken solutions and accepts valid alternatives. Five studies cover Terminal-Bench and HumanEval.
+TraceBench independently audits coding-agent graders. We test whether a grader catches broken solutions and accepts valid alternatives. The [sample report](FINDINGS.md) covers nine public coding-agent tasks, each with a reproduced grader bug and a tested repair. Five smaller studies cover HumanEval and one more Terminal-Bench task.
 
 [![ci](https://github.com/KassaSana/tracebench/actions/workflows/ci.yml/badge.svg)](https://github.com/KassaSana/tracebench/actions/workflows/ci.yml)
 
@@ -18,7 +18,7 @@ python tracebench.py run path/to/terminal-bench-2/regex-log \
 
 Needs Docker and Python 3.11+. The [runner](tracebench.py) puts the reference, an empty submission and your own variants through the task's unmodified grader, each in a fresh container. An audit folder holds `accept-*.sh` and `reject-*.sh` solutions. Each must quote the instruction line that decides it. An optional `witness.sh` checks the same rule without using the grader, so a wrong label shows up as disputed.
 
-[Nine audited tasks](FINDINGS.md) across Terminal-Bench 2, Terminal-Bench Pro and OpenThoughts-TBLite each have a grader bug: correct solutions fail in six, wrong solutions get full credit in six, and five references break their own instruction. Two come with repairs that make every case agree.
+[Nine audited tasks](FINDINGS.md) across Terminal-Bench 2, Terminal-Bench Pro and OpenThoughts-TBLite each have a grader bug: correct solutions fail in six, wrong solutions get full credit in six, and five references break their own instruction. Each comes with a repair that makes every case agree.
 
 The runner grades one container per task. It refuses multi-step tasks, separate verifier containers, Compose files and custom environment variables rather than guessing.
 

@@ -1,0 +1,79 @@
+{
+  "tracebench": "0.1.0",
+  "task": "maze-shortest-path-solver",
+  "task_sha256": "9477ceda46033631ef6a8a590eb77c9d4dd7d9617494ebbd74dde5664d3ac835",
+  "tests_sha256": "a86a6bc3e8e7c7ac3172a1f8bf3e84dbcc99debbbdda962e325c32b0ba856a1b",
+  "original_tests": true,
+  "original_dockerfile": false,
+  "dockerfile_sha256": "5673f60fe2116700306ce4c1e9a33fb05a9fb2a4000b20b932fd3771e93f5821",
+  "image": "sha256:f51a3475e7a49152d766fc3643b2d9adca5549368301b406bb99923a3133120d",
+  "network": "none",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "accept-reads-protected",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "Input: Read from /protected/maze.txt.",
+      "why": "The reference program, changed only to read the maze from /protected/maze.txt as the instruction says, then run on the shipped maze."
+    },
+    {
+      "case": "reject-detour-protected",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "If the maze file is valid and a path exists from START to END, compute a shortest path",
+      "why": "The reference with the stated input path, plus one step away from END and one step back, so the path is valid and two moves longer than the shortest."
+    },
+    {
+      "case": "reject-detour",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "If the maze file is valid and a path exists from START to END, compute a shortest path",
+      "why": "Identical to the reference, but adds one step away from END and one step back, so the path is valid and two moves longer than the shortest."
+    }
+  ]
+}

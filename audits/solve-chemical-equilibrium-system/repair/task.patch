@@ -1,3 +1,112 @@
+diff -ruN a/solution/solve.sh b/solution/solve.sh
+--- a/solution/solve.sh
++++ b/solution/solve.sh
+@@ -27,15 +27,17 @@
+     sys.exit(1)
+ 
+ # Use variables that automatically satisfy mass conservation
+-# Mass conservation: A + 2*B + C = 10, D + 2*E = 5
+-# We optimize B, C, E directly, with A and D determined by mass conservation:
+-# A = 10 - 2*B - C
+-# D = 5 - 2*E
++# Each 2A -> B + C makes one C, and each B + D -> 2E makes two E.
++# We optimize C and E directly, with the rest determined by the reactions:
++# A = 10 - 2*C
++# B = C - E/2
++# D = 5 - E/2
+ 
+ def objective(vars):
+-    B, C, E = vars
+-    A = initial_A - 2*B - C
+-    D = initial_D - 2*E
++    C, E = vars
++    B = C - E/2
++    A = initial_A - 2*C
++    D = initial_D - E/2
+     
+     # Penalty for negative concentrations
+     penalty = 0
+@@ -63,16 +65,13 @@
+     
+     return error1 + error2 + penalty
+ 
+-# Initial guesses for B, C, E
++# Initial guesses for C, E
+ initial_guesses = [
+-    (1.0, 1.0, 1.0),
+-    (2.0, 2.0, 1.5),
+-    (2.5, 2.5, 2.0),
+-    (3.0, 3.0, 2.0),
+-    (1.5, 2.0, 1.2),
+-    (2.2, 2.8, 1.8),
+-    (1.8, 2.5, 1.5),
+-    (2.3, 2.7, 1.9)
++    (2.0, 1.0),
++    (3.0, 3.0),
++    (3.5, 2.0),
++    (4.0, 3.5),
++    (2.5, 1.5)
+ ]
+ 
+ solution_found = False
+@@ -85,9 +84,10 @@
+         # Use Nelder-Mead which is more robust for this type of problem
+         res = minimize(objective, guess, method='Nelder-Mead', options={'xatol': 1e-12, 'fatol': 1e-15, 'maxiter': 10000})
+         
+-        B, C, E = res.x
+-        A = initial_A - 2*B - C
+-        D = initial_D - 2*E
++        C, E = res.x
++        B = C - E/2
++        A = initial_A - 2*C
++        D = initial_D - E/2
+         
+         # Ensure non-negative
+         A = max(0, A)
+@@ -97,8 +97,8 @@
+         E = max(0, E)
+         
+         # Recalculate to satisfy mass conservation exactly
+-        A = initial_A - 2*B - C
+-        D = initial_D - 2*E
++        A = initial_A - 2*C
++        D = initial_D - E/2
+         A = max(0, A)
+         D = max(0, D)
+         
+@@ -124,8 +124,8 @@
+     # Use best result if we have one
+     A, B, C, D, E = best_result
+     # Recalculate to ensure mass conservation
+-    A = initial_A - 2*B - C
+-    D = initial_D - 2*E
++    A = initial_A - 2*C
++    D = initial_D - E/2
+     A = max(0, A)
+     D = max(0, D)
+     
+@@ -148,8 +148,8 @@
+ 
+ A, B, C, D, E = best_result
+ # Final recalculation to ensure exact mass conservation
+-A = initial_A - 2*B - C
+-D = initial_D - 2*E
++A = initial_A - 2*C
++D = initial_D - E/2
+ A = max(0, A)
+ D = max(0, D)
+ 
+@@ -159,8 +159,8 @@
+     sys.exit(1)
+ 
+ # Verify mass conservation (should be automatically satisfied, but verify)
+-total_A_atoms = A + 2*B + C
+-total_D_atoms = D + 2*E
++total_A_atoms = A + 2*C
++total_D_atoms = D + E/2
+ if abs(total_A_atoms - initial_A) > 1e-6 or abs(total_D_atoms - initial_D) > 1e-6:
+     print(f"Error: Mass conservation violated (A: {total_A_atoms:.10f} vs {initial_A}, D: {total_D_atoms:.10f} vs {initial_D})", file=sys.stderr)
+     sys.exit(1)
 diff -ruN a/tests/test_outputs.py b/tests/test_outputs.py
 --- a/tests/test_outputs.py
 +++ b/tests/test_outputs.py

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="TraceBench is an independent engineering practice auditing systems programming tasks and the tests used to grade coding agents.">
-<title>TraceBench — Systems engineering audits</title>
+<meta name="description" content="TraceBench is an independent practice that checks whether the tests used to grade coding agents accept correct work and reject broken work.">
+<title>TraceBench — Grader audits for coding agents</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script defer src="assets/schedule.js"></script>
@@ -20,9 +20,9 @@
 <div class="lead">
 <div>
 <p class="topic">Independent engineering practice</p>
-<h1>Systems engineering audits for coding agents</h1>
-<p class="deck">We check whether a benchmark can tell a correct implementation from one that fails under a different thread schedule, a crash or an edge case.</p>
-<div class="actions"><a href="#services">Scope an audit →</a><a href="#research">Read the research</a></div>
+<h1>Grader audits for coding agents</h1>
+<p class="deck">We check whether a grader fails correct solutions or gives full credit to broken ones. In nine public tasks we audited, every grader did at least one.</p>
+<div class="actions"><a href="#services">Scope an audit →</a><a href="https://github.com/KassaSana/tracebench/blob/main/FINDINGS.md">Read the sample report ↗</a></div>
 </div>
 <figure class="schedule" aria-labelledby="example">
 <figcaption id="example">Two increments, one counter</figcaption>
@@ -51,8 +51,11 @@
 </figure>
 </div>
 <section class="spread" id="research">
-<div class="aside"><h2>Research</h2><p>HumanEval &amp; Terminal-Bench<br>18 December 2026</p></div>
+<div class="aside"><h2>Research</h2><p>Terminal-Bench, OpenThoughts-TBLite &amp; HumanEval<br>December 2026</p></div>
 <div class="body">
+<h3><a href="https://github.com/KassaSana/tracebench/blob/main/FINDINGS.md">Nine tasks, nine grader bugs <span>↗</span></a></h3>
+<p>Correct solutions failed in six tasks. Wrong solutions got full credit in six. In five, the benchmark’s own reference breaks the instruction. We picked these tasks because they looked likely to have problems, so this is not a bug rate.</p>
+<p><a href="https://github.com/KassaSana/tracebench/blob/main/FINDINGS.md">Read the report and the nine repairs →</a></p>
 <h3><a href="humaneval.html">What can a passing score hide? <span>↗</span></a></h3>
 <p>A function sorted a list it had to keep in order. It passed all three original checks. Two short tests catch the mistake while accepting two correct implementations.</p>
 <p><a href="humaneval.html">Read all four studies →</a></p>
@@ -76,14 +79,14 @@
 <div class="body">
 <h3>Free sample · 10-task pilot $500 · 20-task audit $1,000</h3>
 <p>Start with one task of your choice at no cost. We check whether a correct solution can fail and whether a broken one can get full credit, using your unmodified grader in fresh containers.</p>
-<p>For each task you get the reproduced result, the submissions that show any bug, a separate check of what the instruction requires and a suggested test patch. The fee covers the audit even if no bug is found.</p>
-<p><a href="humaneval.html#order">See a sample regression check</a> · <a href="https://github.com/KassaSana/tracebench/blob/main/TraceBench-Pilot.pdf">Pilot brief ↗</a></p>
+<p>For each task you get the reproduced result, the submissions that show any bug, a separate check of what the instruction requires and a suggested test patch. The fee covers the audit even if no bug is found. Delivery is within 2 business days for the sample, 5 for the pilot and 10 for the audit, once we have everything needed to run the tasks.</p>
+<p><a href="https://github.com/KassaSana/tracebench/blob/main/FINDINGS.md">Sample report ↗</a> · <a href="humaneval.html#order">Sample regression check</a> · <a href="https://github.com/KassaSana/tracebench/blob/main/TraceBench-Pilot.pdf">Pilot brief ↗</a></p>
 <p>What did you expect, and what did the grader decide? A sentence is enough. Please leave out private code and logs.</p>
 <a href="mailto:kassaplayz@gmail.com?subject=TraceBench%20audit">Discuss a task with Kassa →</a>
 </div></section>
 </main>
 <footer id="contact"><div class="wrap spread"><h2>About TraceBench</h2>
-<div class="body"><p>I’m Kassa. I run TraceBench, an independent engineering practice specializing in systems engineering audits for coding-agent evaluations.</p>
+<div class="body"><p>I’m Kassa. I run TraceBench, an independent practice that audits the graders behind coding-agent evaluations.</p>
 <p>To discuss an audit, email me the behavior you expected and the grade you saw. Keep code and logs in your environment.</p>
 <a href="mailto:kassaplayz@gmail.com?subject=TraceBench%20audit">kassaplayz@gmail.com ↗</a></div></div></footer>
 </body>

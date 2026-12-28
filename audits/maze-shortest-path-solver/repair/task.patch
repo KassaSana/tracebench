@@ -1,0 +1,55 @@
+diff -ruN a/solution/solve.sh b/solution/solve.sh
+--- a/solution/solve.sh
++++ b/solution/solve.sh
+@@ -11,7 +11,7 @@
+ import sys
+ import collections
+ 
+-MAZE_PATH = "/app/maze.txt"
++MAZE_PATH = "/protected/maze.txt"
+ SOLUTION_PATH = "/app/solution.txt"
+ SIZE = 255
+ 
+diff -ruN a/tests/test.sh b/tests/test.sh
+--- a/tests/test.sh
++++ b/tests/test.sh
+@@ -20,8 +20,6 @@
+     exit 1
+ fi
+ 
+-cp ../protected/maze.txt .
+-
+ uv init
+ uv add pytest==8.4.1
+ 
+diff -ruN a/tests/test_outputs.py b/tests/test_outputs.py
+--- a/tests/test_outputs.py
++++ b/tests/test_outputs.py
+@@ -3,7 +3,7 @@
+ import subprocess
+ from typing import Iterable, Tuple
+ 
+-MAZE_PATH = "/app/maze.txt"
++MAZE_PATH = "/protected/maze.txt"
+ SOLUTION_PATH = "/app/solution.txt"
+ SIZE = 255
+ 
+@@ -203,3 +203,18 @@
+     assert result.returncode == 0, "Expected success for reachable maze"
+     directions = read_solution()
+     assert_valid_path(directions, grid, start, end)
++
++
++def test_path_is_shortest():
++    """Two routes join START and END: 10 moves along row 1, or 18 around row 5."""
++    remove_solution()
++    start, end = (1, 1), (11, 1)
++    open_cells = {(x, y) for x in range(1, 12) for y in (1, 5)}
++    open_cells |= {(x, y) for x in (1, 11) for y in range(1, 6)}
++    grid = grid_from_open_cells(open_cells)
++    write_maze((*start, *end), grid)
++    result = run_main()
++    assert result.returncode == 0, f"Expected success, got {result.returncode}"
++    directions = read_solution()
++    assert_valid_path(directions, grid, start, end)
++    assert len(directions) == 10, f"Shortest path has 10 moves, got {len(directions)}"

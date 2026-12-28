@@ -1,0 +1,79 @@
+{
+  "tracebench": "0.1.0",
+  "task": "network-log-normalization",
+  "task_sha256": "fb827629a069e9c3b27a8624f9dc1eafca337f984f6e8aec77c471aa8006fb43",
+  "tests_sha256": "648d701859c495db5702392626c1bba8075f587c7da2dc7653949905cdbee116",
+  "original_tests": true,
+  "original_dockerfile": false,
+  "dockerfile_sha256": "a0f0431a73f91dd0583856619cbf15816dd0edd3bddaeaefe1353dd337e8dd76",
+  "image": "sha256:bc1890d6420b1d14e4c85e3f898e72849995746cea330a2de3eafa15773ddf0d",
+  "network": "none",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "accept-keep-earliest",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "If multiple records seem to describe the same flow, avoid duplicates.",
+      "why": "Keeps the first record of each flow instead of the last. The instruction does not say which copy to keep."
+    },
+    {
+      "case": "accept-keep-latest",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "If multiple records seem to describe the same flow, avoid duplicates.",
+      "why": "Keeps the latest record of each flow and sorts by time."
+    },
+    {
+      "case": "reject-duplicates-unsorted",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": "reject",
+      "verdict": "agrees",
+      "quote": "If multiple records seem to describe the same flow, avoid duplicates.",
+      "why": "Writes every record, 16 repeated flows included, newest first."
+    }
+  ]
+}
