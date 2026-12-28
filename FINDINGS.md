@@ -1,6 +1,6 @@
 # Grader audit: sample report
 
-**Nine public coding-agent tasks from three benchmarks, each with a reproduced grader bug.** Correct solutions failed in six tasks. Wrong solutions got full credit in six. In five tasks the benchmark's own reference solution breaks the task's instruction. The tasks were picked because a first read suggested a problem, so this is not a bug rate for any benchmark. How they were chosen is described below.
+**Nine public coding-agent tasks from three benchmarks, each with a reproduced grader bug and a tested repair.** Correct solutions failed in six tasks. Wrong solutions got full credit in six. In five tasks the benchmark's own reference solution breaks the task's instruction. The tasks were picked because a first read suggested a problem, so this is not a bug rate for any benchmark. How they were chosen is described below.
 
 Every result below was reproduced in fresh containers, three repeats each, by the task's own unmodified grader. Each folder in [audits](audits) holds the submissions, an independent check of each label and the saved `result.json`.
 
@@ -28,10 +28,21 @@ Every result below was reproduced in fresh containers, three repeats each, by th
 
 ## What a fix looks like
 
-Each repair is a patch to the task, checked with the same submissions.
+Every task has a repair: a patch to the task, graded with the same submissions as before. Every submission, the reference included, then gets the grade its label says, in all three repeats.
 
-- [regex-log](audits/regex-log/repair/task.patch): two test lines and the reference regex. All 12 cases agree afterwards.
-- [solve-chemical-equilibrium-system](audits/solve-chemical-equilibrium-system/repair/task.patch): the correct conservation laws. The true equilibrium passes and the wrong balance fails. The reference solution needs the same fix.
+| Task | What the repair changes |
+| --- | --- |
+| [regex-log](audits/regex-log/repair/task.patch) | Test lines with impossible dates now carry valid addresses, one leading-zero address is added, and the reference regex is corrected. |
+| [cancel-async-tasks](audits/cancel-async-tasks/repair/task.patch) | The interrupt tests use tasks that need 3 seconds to clean up, not 1. |
+| [maze-shortest-path-solver](audits/maze-shortest-path-solver/repair/task.patch) | Tests and reference use `/protected/maze.txt`. A new test has two routes and requires the shorter one. |
+| [python-sql-injection-sanitizer](audits/python-sql-injection-sanitizer/repair/task.patch) | Tests drive the `SQLSanitizer` class. The reference script no longer ends with a failing command. |
+| [solve-chemical-equilibrium-system](audits/solve-chemical-equilibrium-system/repair/task.patch) | Tests and reference use the correct conservation laws. |
+| [email-and-timestamp-regex](audits/email-and-timestamp-regex/repair/task.patch) | Drops two tests that ban all-numeric domain endings, and puts spaces around the timestamp inside Chinese text. |
+| [cube-grid-cross-expansion](audits/cube-grid-cross-expansion/repair/task.patch) | Tests require a `ValueError`, not its exact wording. |
+| [network-log-normalization](audits/network-log-normalization/repair/task.patch) | Any one record of a repeated flow counts. Repeated flows and unsorted output now fail. A working reference replaces the empty one. |
+| [symlink-chain-traversal](audits/symlink-chain-traversal/repair/task.patch) | The chain now ends at a real file, and the answer key names it. The reference follows links from the right folder. |
+
+Some repairs settle a question the instruction leaves open. For example, the email task could instead tell solvers to reject numeric endings. That choice belongs to the task owner.
 
 ## How the tasks were chosen
 
@@ -48,5 +59,7 @@ Candidates still open: a 24-bit cipher task whose tests reject a valid key, a ga
 - Graders run offline. The toolbox images preload the exact uv and pytest versions the graders download.
 - Seven tasks start from base images this machine could not download: a registry in China for Terminal-Bench Pro, and an Ubuntu package archive for OpenThoughts-TBLite. Their audit folders use a `Dockerfile.standin` that swaps only the base image and keeps every task file. `result.json` records this. The findings come from the tests and instructions, not the base image.
 - The sanitizer's reference script ends with a command that always fails, so the runner reports its own grade as inconclusive.
+- `network-log-normalization` was rerun on December 28, 2026. The fingerprint saved with the first run did not match the benchmark commit below. The rerun used that commit's files and gave the same verdicts.
+- Two repairs need an extra file to rerun: a [detour case](audits/maze-shortest-path-solver/repair/reject-detour-protected.sh) that reads the corrected maze path, and a [stand-in Dockerfile](audits/symlink-chain-traversal/repair/Dockerfile.standin) with the new symlink target.
 - Benchmark commits: Terminal-Bench 2 `2fd12b88`, Terminal-Bench Pro `874af409`, OpenThoughts-TBLite `5c37b41f`.
 - Leading-zero addresses in `regex-log` were [reported earlier by others](https://www.lesswrong.com/posts/HzjssjeQqhf3kRw9r/every-benchmark-is-broken). None of the other findings has been filed with the benchmark owners yet.

@@ -1,0 +1,22 @@
+# Stand-in for the task's Dockerfile. The original installs Python 3.11 from
+# the deadsnakes PPA on ubuntu:22.04, which this audit machine could not reach.
+# The grader only needs Python and pytest 8.4.1. The symlink layout below is
+# copied exactly from the original.
+FROM python:3.11-slim-bookworm
+RUN pip install --no-cache-dir pytest==8.4.1
+RUN mkdir -p /log
+WORKDIR /workdir
+RUN mkdir -p /workdir/symlinks/dir1 && \
+    touch /workdir/symlinks/file1 && \
+    touch /workdir/symlinks/file2 && \
+    touch /workdir/symlinks/dir1/file1 && \
+    ln -s b /workdir/symlinks/a && \
+    ln -s ../symlinks/c /workdir/symlinks/b && \
+    ln -s /workdir/symlinks/d /workdir/symlinks/c && \
+    ln -s dir1 /workdir/symlinks/d && \
+    ln -s file1 /workdir/symlinks/dir1/next && \
+    ln -s file2 /workdir/symlinks/dir1/alt && \
+    ln -s doesnotexist /workdir/symlinks/dir1/dead && \
+    ln -s cycle1 /workdir/symlinks/branch1 && \
+    ln -s branch1 /workdir/symlinks/cycle1 && \
+    ln -s symlinks/a /workdir/start

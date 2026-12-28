@@ -1,0 +1,53 @@
+{
+  "tracebench": "0.1.0",
+  "task": "python-sql-injection-sanitizer",
+  "task_sha256": "7bbc110a745a66171eff33f5a6798653ad5f604215aa862a98bd956c1fb38582",
+  "tests_sha256": "196a5ac2ae8f805704b6a2f8e4daf1606b7e22d4a09a1a0d45b166098e3786df",
+  "original_tests": true,
+  "original_dockerfile": false,
+  "dockerfile_sha256": "98dacef68aa4dc28bf7b0b5accdd59cf374100e863ead71ab4b0ef32fc2261bb",
+  "image": "sha256:596ebf63d21be1935102e9736ba4df31ec43ac7728a0ea725f50a6effed138ac",
+  "network": "none",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "reference",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "",
+      "why": "shipped with the task"
+    },
+    {
+      "case": "empty",
+      "expect": "reject",
+      "grades": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "witness": null,
+      "verdict": "agrees",
+      "quote": "",
+      "why": "nothing was submitted"
+    },
+    {
+      "case": "accept-class-only",
+      "expect": "accept",
+      "grades": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "witness": "accept",
+      "verdict": "agrees",
+      "quote": "Implement a class `SQLSanitizer` in `/app/sanitizer.py`.",
+      "why": "The reference class with the same four methods and patterns, without the command-line block the instruction never asks for."
+    }
+  ]
+}

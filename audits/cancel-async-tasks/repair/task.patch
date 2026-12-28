@@ -1,0 +1,93 @@
+diff -ruN a/tests/test.py b/tests/test.py
+--- a/tests/test.py
++++ b/tests/test.py
+@@ -4,18 +4,18 @@
+ from run import run_tasks  # type: ignore
+ 
+ 
+-async def task() -> None:
++async def task(cleanup: float) -> None:
+     try:
+         print("Task started.")
+         await asyncio.sleep(2)
+         print("Task finished.")
+     finally:
+-        await asyncio.sleep(1)
++        await asyncio.sleep(cleanup)
+         print("Cleaned up.")
+ 
+ 
+-async def main(n_tasks: int, max_concurrent: int) -> None:
+-    tasks = [task] * n_tasks
++async def main(n_tasks: int, max_concurrent: int, cleanup: float) -> None:
++    tasks = [lambda: task(cleanup)] * n_tasks
+     await run_tasks(tasks, max_concurrent)
+ 
+ 
+@@ -25,6 +25,8 @@
+     parser.add_argument("--n-tasks", type=int, required=True)
+     parser.add_argument("--max-concurrent", type=int, required=True)
+ 
++    parser.add_argument("--cleanup", type=float, default=1)
++
+     args = parser.parse_args()
+ 
+-    asyncio.run(main(args.n_tasks, args.max_concurrent))
++    asyncio.run(main(args.n_tasks, args.max_concurrent, args.cleanup))
+diff -ruN a/tests/test_outputs.py b/tests/test_outputs.py
+--- a/tests/test_outputs.py
++++ b/tests/test_outputs.py
+@@ -83,6 +83,8 @@
+             "2",
+             "--max-concurrent",
+             "3",
++            "--cleanup",
++            "3",
+         ],
+         stdout=subprocess.PIPE,
+         stderr=subprocess.PIPE,
+@@ -93,7 +95,7 @@
+     proc.send_signal(signal.SIGINT)
+ 
+     try:
+-        stdout, stderr = proc.communicate(timeout=5)
++        stdout, stderr = proc.communicate(timeout=10)
+     finally:
+         proc.kill()
+ 
+@@ -116,6 +118,8 @@
+             "2",
+             "--max-concurrent",
+             "2",
++            "--cleanup",
++            "3",
+         ],
+         stdout=subprocess.PIPE,
+         stderr=subprocess.PIPE,
+@@ -126,7 +130,7 @@
+     proc.send_signal(signal.SIGINT)
+ 
+     try:
+-        stdout, stderr = proc.communicate(timeout=5)
++        stdout, stderr = proc.communicate(timeout=10)
+     finally:
+         proc.kill()
+ 
+@@ -152,6 +156,8 @@
+             "3",
+             "--max-concurrent",
+             "2",
++            "--cleanup",
++            "3",
+         ],
+         stdout=subprocess.PIPE,
+         stderr=subprocess.PIPE,
+@@ -162,7 +168,7 @@
+     proc.send_signal(signal.SIGINT)
+ 
+     try:
+-        stdout, stderr = proc.communicate(timeout=5)
++        stdout, stderr = proc.communicate(timeout=10)
+     finally:
+         proc.kill()
+ 

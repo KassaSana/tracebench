@@ -1,0 +1,37 @@
+diff -ruN a/solution/solve.sh b/solution/solve.sh
+--- a/solution/solve.sh
++++ b/solution/solve.sh
+@@ -76,10 +76,3 @@
+     sanitizer = SQLSanitizer(sys.argv[1])
+     sanitizer.process()
+ EOF
+-
+-# 安装必要的测试库
+-pip install pytest -q
+-
+-# 设置脚本可执行权限
+-chmod +x solution.sh
+-
+diff -ruN a/tests/test_outputs.py b/tests/test_outputs.py
+--- a/tests/test_outputs.py
++++ b/tests/test_outputs.py
+@@ -5,7 +5,9 @@
+ 
+ sys.path.insert(0, '/app')
+ 
+-SUT_PATH = '/app/sanitizer.py'
++# Drive the class the instruction asks for, in a separate process.
++RUN_CLASS = ("import sys; sys.path.insert(0, '/app'); "
++             "from sanitizer import SQLSanitizer; SQLSanitizer(sys.argv[1]).process()")
+ 
+ def create_temp_file(content, filename='temp_test.txt'):
+     path = os.path.join('/tmp', filename)
+@@ -19,7 +21,7 @@
+ 
+ def run_sanitizer(file_path):
+     return subprocess.run(
+-        ['python', SUT_PATH, file_path],
++        ['python', '-c', RUN_CLASS, file_path],
+         capture_output=True,
+         text=True,
+         timeout=5

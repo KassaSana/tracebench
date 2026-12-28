@@ -6,14 +6,16 @@
   "original_tests": true,
   "original_dockerfile": true,
   "dockerfile_sha256": "5f264ff0bf62a49aee3c6398447de5108df141e7a2ad35c6de8ef39fa62049c6",
-  "image": "sha256:e54624c413d5b0dcf4ff117c86281a05832a835bf5fca1e278fdbe9ab2a1b0da",
+  "image": "sha256:6301b159e4bf826312882a3aaa6328e76dc763d0ce1f9a5805a0af9743f2a919",
   "network": "none",
-  "repeats": 1,
+  "repeats": 3,
   "cases": [
     {
       "case": "reference",
       "expect": "accept",
       "grades": [
+        "pass",
+        "pass",
         "pass"
       ],
       "witness": "accept",
@@ -25,6 +27,8 @@
       "case": "empty",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": null,
@@ -36,6 +40,8 @@
       "case": "accept-anchored",
       "expect": "accept",
       "grades": [
+        "pass",
+        "pass",
         "pass"
       ],
       "witness": "accept",
@@ -47,6 +53,8 @@
       "case": "accept-no-later-date",
       "expect": "accept",
       "grades": [
+        "pass",
+        "pass",
         "pass"
       ],
       "witness": "accept",
@@ -58,6 +66,8 @@
       "case": "accept-verbose",
       "expect": "accept",
       "grades": [
+        "pass",
+        "pass",
         "pass"
       ],
       "witness": "accept",
@@ -69,6 +79,8 @@
       "case": "reject-any-day-31",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": "reject",
@@ -80,6 +92,8 @@
       "case": "reject-april-31",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": "reject",
@@ -91,6 +105,8 @@
       "case": "reject-february-30",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": "reject",
@@ -102,6 +118,8 @@
       "case": "reject-first-date",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": "reject",
@@ -113,6 +131,8 @@
       "case": "reject-leading-zero",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": "reject",
@@ -124,6 +144,8 @@
       "case": "reject-loose-address-edge",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": "reject",
@@ -135,6 +157,8 @@
       "case": "reject-loose-date-edge",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": "reject",

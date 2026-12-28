@@ -1,23 +1,25 @@
 {
   "tracebench": "0.1.0",
   "task": "solve-chemical-equilibrium-system",
-  "task_sha256": "7d3a5990164d57a16ae9ead2ad4f03239ac4451466faaac8f1a122c012ac1c41",
+  "task_sha256": "7bea9cc3c4b01ff74853efa8daac563dff149d16f5f839d0cfe1be3a7e205c78",
   "tests_sha256": "f114792e582ac4c654f016a19211c15f554ba06f29e60150bd679cfaa47498c0",
-  "original_tests": false,
+  "original_tests": true,
   "original_dockerfile": false,
   "dockerfile_sha256": "ebacfb1cdca38213932f4c1ccffc95026b997886f794f4083b880d9544faba61",
-  "image": "sha256:f84593f44e9352eb5952fa00cfac78439ceb190c5c34ccfdd9f2f26e779f25f0",
+  "image": "sha256:29bffffb00a88a5c5cef6a2ed8a5e29cceca85d7e0b8c95c2f16fd82ba2967f5",
   "network": "none",
-  "repeats": 1,
+  "repeats": 3,
   "cases": [
     {
       "case": "reference",
       "expect": "accept",
       "grades": [
-        "fail"
+        "pass",
+        "pass",
+        "pass"
       ],
-      "witness": "reject",
-      "verdict": "reference breaks instruction",
+      "witness": "accept",
+      "verdict": "agrees",
       "quote": "",
       "why": "shipped with the task"
     },
@@ -25,6 +27,8 @@
       "case": "empty",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": null,
@@ -36,6 +40,8 @@
       "case": "accept-true-equilibrium",
       "expect": "accept",
       "grades": [
+        "pass",
+        "pass",
         "pass"
       ],
       "witness": "accept",
@@ -47,6 +53,8 @@
       "case": "reject-wrong-balance",
       "expect": "reject",
       "grades": [
+        "fail",
+        "fail",
         "fail"
       ],
       "witness": "reject",
